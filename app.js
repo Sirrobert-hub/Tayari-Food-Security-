@@ -1,6 +1,6 @@
 const SUPABASE_URL='https://cgyqciymycnvgiaqnukd.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY='sb_publishable_vwAnzCxBPKS8B5Q8CbSgmw_WiWF_17n';
-const supabase=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+const tayariClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
 const KEY='tayari-v1';
 let eateryId=null;
 let cloudTimer=null;
@@ -47,32 +47,39 @@ function requirementStatus(item){
 
 async function saveEatery(showStatus=true){
   const eatery=rememberEatery();
-  const {data:{session}}=await supabase.auth.getSession();
+  const {data:{session}}=await tayariClient.auth.getSession();
   if(!session){if(showStatus&&$('syncMessage'))$('syncMessage').textContent='Sign in to sync this eatery to Supabase.';return false;}
-  await supabase.from('vendor_profiles').upsert({user_id:session.user.id,display_name:eatery.name||session.user.email,phone:eatery.phone||''},{onConflict:'user_id'});
-  const result=await supabase.from('eateries').upsert({owner_id:session.user.id,name:eatery.name||'',subcounty:eatery.area||'',seat_band:+eatery.seats,business_type:eatery.type,floor_area:eatery.floor?+eatery.floor:null,owner_phone:eatery.phone||'',food_handlers:+eatery.staff||4,serves_alcohol:eatery.alc,plays_music:eatery.mus,needs_tourism_licence:eatery.tra},{onConflict:'owner_id'}).select('id').single();
+  const profileResult=await tayariClient.from('vendor_profiles').upsert({user_id:session.user.id,display_name:eatery.name||session.user.email,phone:eatery.phone||''},{onConflict:'user_id'});
+  if(profileResult.error){if($('syncMessage'))$('syncMessage').textContent=profileResult.error.message;return false;}
+  const result=await tayariClient.from('eateries').upsert({owner_id:session.user.id,name:eatery.name||'',subcounty:eatery.area||'',seat_band:+eatery.seats,business_type:eatery.type,floor_area:eatery.floor?+eatery.floor:null,owner_phone:eatery.phone||'',food_handlers:+eatery.staff||4,serves_alcohol:eatery.alc,plays_music:eatery.mus,needs_tourism_licence:eatery.tra},{onConflict:'owner_id'}).select('id').single();
   if(result.error){if($('syncMessage'))$('syncMessage').textContent=result.error.message;return false;}
   eateryId=result.data.id;
   const reqRows=catalog().map(item=>{const status=requirementStatus(item);return{eatery_id:eateryId,requirement_code:item.id,expiry_date:item.id==='kra'||state.d[item.id]==='true'?null:(state.d[item.id]||null),issued_date:state.iss[item.id]||null,is_done:status.status==='ok'}});
-  await supabase.from('eatery_requirements').delete().eq('eatery_id',eateryId);
-  await supabase.from('eatery_requirements').insert(reqRows);
-  await supabase.from('staff_members').delete().eq('eatery_id',eateryId);
-  if(state.staff.length)await supabase.from('staff_members').insert(state.staff.map(p=>({eatery_id:eateryId,name:p.name,role:p.role,certificate_expiry:p.expiry||null})));
+  const requirementsDelete=await tayariClient.from('eatery_requirements').delete().eq('eatery_id',eateryId);
+  if(requirementsDelete.error){if($('syncMessage'))$('syncMessage').textContent=requirementsDelete.error.message;return false;}
+  const requirementsInsert=await tayariClient.from('eatery_requirements').insert(reqRows);
+  if(requirementsInsert.error){if($('syncMessage'))$('syncMessage').textContent=requirementsInsert.error.message;return false;}
+  const staffDelete=await tayariClient.from('staff_members').delete().eq('eatery_id',eateryId);
+  if(staffDelete.error){if($('syncMessage'))$('syncMessage').textContent=staffDelete.error.message;return false;}
+  if(state.staff.length){
+    const staffInsert=await tayariClient.from('staff_members').insert(state.staff.map(p=>({eatery_id:eateryId,name:p.name,role:p.role,certificate_expiry:p.expiry||null})));
+    if(staffInsert.error){if($('syncMessage'))$('syncMessage').textContent=staffInsert.error.message;return false;}
+  }
   if(showStatus&&$('syncMessage'))$('syncMessage').textContent='Eatery saved and synced.';
   return true;
 }
 function queueSave(){clearTimeout(cloudTimer);cloudTimer=setTimeout(()=>saveEatery(false),500)}
 async function loadCloud(){
-  const {data:{session}}=await supabase.auth.getSession();
+  const {data:{session}}=await tayariClient.auth.getSession();
   updateAccountNav(session);
   if(!session)return;
-  const eateryResult=await supabase.from('eateries').select('*').eq('owner_id',session.user.id).maybeSingle();
+  const eateryResult=await tayariClient.from('eateries').select('*').eq('owner_id',session.user.id).maybeSingle();
   if(eateryResult.error||!eateryResult.data)return;
   const eatery=eateryResult.data;eateryId=eatery.id;
   const savedEatery={name:eatery.name||'',area:eatery.subcounty||'',floor:eatery.floor_area??'',phone:eatery.owner_phone||'',staff:String(eatery.food_handlers||4),type:eatery.business_type||'Restaurant',seats:String(eatery.seat_band),alc:!!eatery.serves_alcohol,mus:!!eatery.plays_music,tra:!!eatery.needs_tourism_licence};
   state.eatery=savedEatery;writeLocal();
   if($('name'))hydrateLocal();
-  const [requirements,staff]=await Promise.all([supabase.from('eatery_requirements').select('*').eq('eatery_id',eateryId),supabase.from('staff_members').select('*').eq('eatery_id',eateryId).order('created_at')]);
+  const [requirements,staff]=await Promise.all([tayariClient.from('eatery_requirements').select('*').eq('eatery_id',eateryId),tayariClient.from('staff_members').select('*').eq('eatery_id',eateryId).order('created_at')]);
   state.d={};(requirements.data||[]).forEach(r=>{state.d[r.requirement_code]=r.is_done?'true':(r.expiry_date||'');state.iss[r.requirement_code]=r.issued_date||''});
   state.staff=(staff.data||[]).map(p=>({name:p.name,role:p.role,expiry:p.certificate_expiry||''}));
   writeLocal();hydrateLocal();renderPage();
@@ -149,6 +156,8 @@ function setAuthMode(mode){
   authMode=mode;
   $('showSignIn')?.classList.toggle('active',mode==='signin');$('showSignUp')?.classList.toggle('active',mode==='signup');
   if($('nameField'))$('nameField').hidden=mode==='signin';if($('confirmField'))$('confirmField').hidden=mode==='signin';
+  if($('authName'))$('authName').required=mode==='signup';
+  if($('authPasswordConfirm'))$('authPasswordConfirm').required=mode==='signup';
   if($('authPassword'))$('authPassword').autocomplete=mode==='signup'?'new-password':'current-password';
   if($('authSubmit'))$('authSubmit').firstChild.textContent=mode==='signup'?'Create account ':'Sign in ';
   if($('authMessage'))$('authMessage').textContent='';
@@ -158,23 +167,35 @@ $('showSignUp')?.addEventListener('click',()=>setAuthMode('signup'));
 $('authForm')?.addEventListener('submit',async e=>{
   e.preventDefault();
   const email=$('authEmail').value.trim();const password=$('authPassword').value;
+  const submit=$('authSubmit');
+  submit.disabled=true;
+  $('authMessage').textContent=authMode==='signup'?'Creating your account…':'Signing in…';
+  try{
   if(authMode==='signup'){
     if(password!==$('authPasswordConfirm').value){$('authMessage').textContent='Passwords do not match.';return;}
-    $('authMessage').textContent='Creating your account…';
     const accountUrl=new URL('account.html',location.href).href;
-    const {data,error}=await supabase.auth.signUp({email,password,options:{emailRedirectTo:accountUrl,data:{full_name:$('authName').value.trim(),role:'vendor'}}});
-    if(error){$('authMessage').textContent=error.message;return;}
+    const {data,error}=await tayariClient.auth.signUp({email,password,options:{emailRedirectTo:accountUrl,data:{full_name:$('authName').value.trim(),role:'vendor'}}});
+    if(error){
+      $('authMessage').textContent=error.message.toLowerCase().includes('rate limit')
+        ?'Too many confirmation emails have been requested. Please wait a while before trying again.'
+        :error.message;
+      return;
+    }
     if(data.session){$('authMessage').textContent='Account created. Your workspace is ready.';loadCloud();}
     else $('authMessage').textContent='Account created. Check your email and confirm the verification link before signing in.';
   }else{
-    $('authMessage').textContent='Signing in…';
-    const {error}=await supabase.auth.signInWithPassword({email,password});
+    const {error}=await tayariClient.auth.signInWithPassword({email,password});
     if(error){$('authMessage').textContent=error.message==='Email not confirmed'?'Please confirm the verification email before signing in.':error.message;}
     else{$('authMessage').textContent='Signed in.';loadCloud();}
   }
+  }catch(error){
+    $('authMessage').textContent=error instanceof Error?error.message:'Unable to complete account request. Please try again.';
+  }finally{
+    submit.disabled=false;
+  }
 });
-$('authSignOut')?.addEventListener('click',async()=>{await supabase.auth.signOut();updateAccountNav(null);location.reload()});
-supabase.auth.onAuthStateChange((_event,session)=>{updateAccountNav(session);if(session)loadCloud()});
+$('authSignOut')?.addEventListener('click',async()=>{await tayariClient.auth.signOut();updateAccountNav(null);location.reload()});
+tayariClient.auth.onAuthStateChange((_event,session)=>{updateAccountNav(session);if(session)loadCloud()});
 
 renderPage();
 loadCloud();
