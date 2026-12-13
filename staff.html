@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Staff records — Tayari</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css"></head>
+<body data-page="staff">
+  <header class="site-header"><div class="container nav-shell"><a class="brand" href="index.html"><span class="brand-mark">T</span><span>Tayari</span></a><nav class="main-nav"><a class="nav-link" href="index.html">Home</a><a class="nav-link" href="dashboard.html">Dashboard</a><a class="nav-link" href="checklist.html">Checklist</a><a class="nav-link active" href="staff.html">Staff</a><a class="nav-link" href="subscribe.html">Plans</a></nav><a class="button button-small account-link" href="account.html">Account</a></div></header>
+  <main class="container app-page">
+    <div class="page-heading"><div><p class="eyebrow">Team register</p><h1>Food-handler records.</h1></div><p>Track names, roles and certificate expiry dates in one place.</p></div>
+    <form id="staffForm" class="content-card form-grid staff-form"><label>Name<input id="staffName" required></label><label>Role<input id="staffRole" required></label><label>Certificate expiry<input id="staffExpiry" type="date"></label><button class="button" type="submit">Add staff member</button></form>
+    <div id="staffList" class="priority-list"></div>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="app.js"></script>
+</body>
+</html>

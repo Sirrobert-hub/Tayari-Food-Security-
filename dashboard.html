@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Your readiness dashboard — Tayari</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css"></head>
+<body data-page="dashboard">
+  <header class="site-header"><div class="container nav-shell"><a class="brand" href="index.html"><span class="brand-mark">T</span><span>Tayari</span></a><nav class="main-nav"><a class="nav-link" href="index.html">Home</a><a class="nav-link active" href="dashboard.html">Dashboard</a><a class="nav-link" href="checklist.html">Checklist</a><a class="nav-link" href="staff.html">Staff</a><a class="nav-link" href="subscribe.html">Plans</a></nav><a class="button button-small account-link" href="account.html">Account</a></div></header>
+  <main class="container app-page">
+    <div class="page-heading"><div><p class="eyebrow">Operations view</p><h1 id="dashboardTitle">Your readiness.</h1></div><p id="dashboardSubtitle">A clear view of what is complete, urgent and missing.</p></div>
+    <section class="dashboard-grid">
+      <div class="score-panel"><div class="score-ring large"><span><b id="dashboardScore">0%</b><small>ready</small></span></div><div><p class="eyebrow eyebrow-light">Readiness score</p><h2 id="readinessLabel">Getting started</h2><p id="readinessCounts" class="muted-light">Complete your eatery profile</p></div></div>
+      <aside class="deadline-panel"><p class="eyebrow">Next deadlines</p><div id="deadlineList"><p class="muted">No dates added yet.</p></div></aside>
+    </section>
+    <div class="section-heading compact"><div><p class="eyebrow">Priority actions</p><h2>Fix these next.</h2></div><a class="text-link" href="checklist.html">Open checklist →</a></div>
+    <div id="priorityList" class="priority-list"></div>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="app.js"></script>
+</body>
+</html>

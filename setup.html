@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Set up your eatery — Tayari</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css"></head>
+<body data-page="setup">
+  <header class="site-header"><div class="container nav-shell"><a class="brand" href="index.html"><span class="brand-mark">T</span><span>Tayari</span></a><nav class="main-nav"><a class="nav-link" href="index.html">Home</a><a class="nav-link" href="dashboard.html">Dashboard</a><a class="nav-link" href="checklist.html">Checklist</a><a class="nav-link" href="staff.html">Staff</a><a class="nav-link" href="subscribe.html">Plans</a></nav><a class="button button-small account-link" href="account.html">Sign in</a></div></header>
+  <main class="container app-page">
+    <div class="page-heading"><div><p class="eyebrow">Eatery profile</p><h1>Set up your business.</h1></div><p>Tell us about the venue so Tayari can build the right requirements and estimated fees.</p></div>
+    <form id="eateryForm" class="content-card form-grid">
+      <label>Business name<input id="name" autocomplete="organization" required placeholder="Mama Njeri's Kitchen"></label>
+      <label>Sub-county<input id="area" placeholder="Westlands"></label>
+      <label>Seats<select id="seats"><option value="0">Up to 5</option><option value="1" selected>6 to 20</option><option value="2">21 to 50</option><option value="3">Over 50</option></select></label>
+      <label>Business type<select id="type"><option>Restaurant</option><option>Café or tea house</option><option>Butchery</option><option>Caterer</option></select></label>
+      <label>Floor area (sq.m)<input id="floor" type="number" min="1" placeholder="120"></label>
+      <label>Owner phone<input id="phone" type="tel" autocomplete="tel" placeholder="+254 7XX XXX XXX"></label>
+      <label>Food handlers<input id="staff" type="number" min="1" max="50" value="4"></label>
+      <fieldset class="checkbox-grid"><legend>Special requirements</legend><label class="check-row"><input type="checkbox" id="alc"> Serves alcohol</label><label class="check-row"><input type="checkbox" id="mus"> Plays music</label><label class="check-row"><input type="checkbox" id="tra"> Needs a TRA licence</label></fieldset>
+    </form>
+    <div class="button-row"><button class="button" id="saveEatery" type="button">Save eatery <span aria-hidden="true">→</span></button><a class="button button-secondary" href="checklist.html">Open checklist</a></div>
+    <p class="sync-message" id="syncMessage" role="status"></p>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="app.js"></script>
+</body>
+</html>

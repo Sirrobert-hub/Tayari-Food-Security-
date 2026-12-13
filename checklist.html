@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Compliance checklist — Tayari</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css"></head>
+<body data-page="checklist">
+  <header class="site-header"><div class="container nav-shell"><a class="brand" href="index.html"><span class="brand-mark">T</span><span>Tayari</span></a><nav class="main-nav"><a class="nav-link" href="index.html">Home</a><a class="nav-link" href="dashboard.html">Dashboard</a><a class="nav-link active" href="checklist.html">Checklist</a><a class="nav-link" href="staff.html">Staff</a><a class="nav-link" href="subscribe.html">Plans</a></nav><a class="button button-small account-link" href="account.html">Account</a></div></header>
+  <main class="container app-page">
+    <div class="page-heading"><div><p class="eyebrow">Compliance register</p><h1>Requirements checklist.</h1></div><p>Add expiry dates and supporting evidence. Changes save locally and sync when you are signed in.</p></div>
+    <div class="filter-bar"><button class="filter active" data-filter="all">All</button><button class="filter" data-filter="gap">Missing</button><button class="filter" data-filter="soon">Due soon</button><button class="filter" data-filter="ok">Ready</button></div>
+    <div id="checklistList" class="checklist-list"></div>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="app.js"></script>
+</body>
+</html>
