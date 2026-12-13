@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tayari: be ready before the inspector arrives</title>
+<meta name="claude:search" content="Tayari is an early preview of an inspection readiness app for Nairobi food businesses. Owners set up their eatery, enter permit expiry dates, attach photos, see a readiness score and view upcoming renewals. Clean dark design with home, setup, dashboard, checklist and reminders screens.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#110d2b;--card:#1b1640;--line:#322a66;--ink:#f6f3ff;--mute:#b4addb;--sun:#ffb627;--coral:#ff6b7f;--mint:#2ee6c5;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*:before,*:after{box-sizing:inherit;margin:0;padding:0}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 'DM Sans',system-ui,sans-serif}
+h1,h2,.big{font-family:'Bricolage Grotesque',system-ui,sans-serif;line-height:1.08;letter-spacing:-.02em}
+h1{font-size:clamp(2.4rem,7vw,4.4rem)}h2{font-size:clamp(1.7rem,4vw,2.3rem);margin-bottom:8px}h3{font-size:1.1rem}
+.wrap{max-width:880px;margin:auto;padding:0 20px}.mute{color:var(--mute)}[hidden]{display:none!important}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-top:18px;padding-bottom:12px}
+.logo{font:700 1.5rem 'Bricolage Grotesque',sans-serif;color:var(--ink);text-decoration:none}
+nav{display:flex;gap:4px;flex-wrap:wrap}nav a{color:var(--mute);text-decoration:none;padding:7px 14px;border-radius:99px;font-weight:500}
+nav a[aria-current]{background:var(--ink);color:var(--bg)}
+main{padding-top:32px;padding-bottom:60px;min-height:70vh}
+.view{animation:in .45s cubic-bezier(.2,.8,.2,1)}@keyframes in{from{opacity:0;transform:translateY(16px)}}
+.btn{display:inline-block;background:var(--sun);color:#1c1200;border:2px solid var(--sun);border-radius:12px;padding:12px 22px;font:700 1rem 'DM Sans',sans-serif;text-decoration:none;cursor:pointer;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}.ghost{background:none;color:var(--ink);border-color:var(--line)}
+:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
+.row{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+form{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:20px}
+label{display:grid;gap:5px;font-weight:700;font-size:.92rem}
+input,select{font:inherit;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%}
+.chk{display:flex;gap:10px;align-items:center}.chk input{width:20px;height:20px;accent-color:var(--mint)}
+.ring{position:relative;width:190px;margin:0 auto}.ring svg{display:block;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:14}.ring #arc{stroke:var(--mint);stroke-linecap:round;stroke-dasharray:540;stroke-dashoffset:540;transition:stroke-dashoffset 1s cubic-bezier(.3,1,.4,1)}
+.big{position:absolute;inset:0;display:grid;place-content:center;font-size:2.8rem}
+.item{display:grid;grid-template-columns:1fr auto;gap:4px 14px;align-items:center;background:var(--card);border-radius:14px;border-left:5px solid var(--c);padding:14px 16px;margin-top:10px}
+.item small{display:block;color:var(--mute)}.item em{font-style:normal;font-weight:700;color:var(--c);text-align:right}
+.tools{grid-column:1/-1;display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:6px}.tools input[type=date]{width:auto}.tools input[type=file]{width:auto;flex:1;min-width:200px;border:0;padding:0;font-size:.85rem}
+.tools img{width:44px;height:44px;object-fit:cover;border-radius:8px}
+footer{border-top:1px solid var(--line);padding-top:20px;padding-bottom:28px;font-size:.88rem;color:var(--mute)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="wrap"><a class="logo" href="#home">Tayari</a>
+<nav><a href="#home">Home</a><a href="#setup">My business</a><a href="#dashboard">Dashboard</a><a href="#checklist">Checklist</a><a href="#reminders">Reminders</a><a href="#inspector">Inspector view</a><a href="#people">Staff</a><a href="#fixes">Fix actions</a><a href="#help">Get help</a><a href="#plan">Payment</a><a href="#account">Account</a><a href="#admin">Admin</a></nav></header>
+<main class="wrap">
+<section class="view" id="home">
+<h1>Be ready before the inspector walks in.</h1>
+<p class="mute" style="margin-top:18px;max-width:52ch">One simple place for your eatery’s permits, certificates and safety checks.</p>
+<div class="row"><a class="btn" href="#setup">Set up my business</a><a class="btn ghost" target="_blank" rel="noopener" href="https://wa.me/254713093046?text=Hi%2C%20I%20want%20to%20know%20more%20about%20Tayari">Chat on WhatsApp</a></div>
+<div class="grid">
+<div class="card"><h3>Know what you need</h3><p class="mute">A checklist that fits your size and services.</p></div>
+<div class="card"><h3>See what is due</h3><p class="mute">Expired and upcoming items stand out.</p></div>
+<div class="card"><h3>Keep proof close</h3><p class="mute">Photos of documents beside each item.</p></div>
+</div>
+<div class="grid">
+<div class="card"><h3>Single eatery</h3><p>KSh 750 a month</p><p class="mute">Pilot price we are testing.</p></div>
+<div class="card"><h3>Several branches</h3><p>From KSh 3,000 a month</p><p class="mute">Pilot price we are testing.</p></div>
+</div>
+</section>
+
+<section class="view" id="setup" hidden>
+<h2>My business</h2><p class="mute">Your checklist is built from these answers.</p>
+<form id="form">
+<label>Business name<input id="name" autocomplete="organization" placeholder="e.g. Mama Njeri’s Kitchen"></label>
+<label>Sub-county<input id="area" placeholder="e.g. Westlands"></label>
+<label>Seats<select id="seats"><option value="0">Up to 5</option><option value="1" selected>6 to 20</option><option value="2">21 to 50</option><option value="3">Over 50</option></select></label>
+<label>Business type<select id="type"><option>Restaurant</option><option>Café or tea house</option><option>Butchery</option><option>Caterer</option></select></label>
+<label>Floor area (sq.m)<input id="floor" type="number" min="1"></label>
+<label>Owner phone<input id="phone" type="tel" autocomplete="tel"></label>
+<label>Food handlers<input id="staff" type="number" min="1" max="50" value="4"></label>
+<label class="chk"><input type="checkbox" id="alc">Serves alcohol</label>
+<label class="chk"><input type="checkbox" id="mus">Plays music</label>
+<label class="chk"><input type="checkbox" id="tra">Needs a tourism (TRA) licence</label>
+</form>
+<div class="row"><a class="btn" href="#checklist">Build my checklist</a></div>
+</section>
+
+<section class="view" id="dashboard" hidden>
+<h2 id="hello">Dashboard</h2>
+<div class="card" style="margin-top:16px;text-align:center">
+<div class="ring"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="86" stroke="#322a66"/><circle id="arc" cx="100" cy="100" r="86"/></svg><span class="big" id="pct"></span></div>
+<p id="msg" style="margin-top:12px;font-weight:700"></p><p class="mute" id="counts"></p></div>
+<h3 style="margin-top:26px">Fix these next</h3><div id="next"></div>
+<div class="row"><a class="btn" href="#checklist">Update checklist</a><a class="btn ghost" id="share" target="_blank" rel="noopener">Share fix list on WhatsApp</a></div>
+</section>
+
+<section class="view" id="checklist" hidden>
+<h2>Checklist</h2><p class="mute">Add the date each item expires. Photos stay only until you close the page.</p>
+<div id="list"></div>
+<p class="mute" style="margin-top:14px"><small>Fees are planning estimates. Confirm with the county or DOSHS.</small></p>
+<div class="row"><a class="btn" href="#dashboard">See my score</a><button class="btn ghost" id="clear">Clear my dates</button></div>
+</section>
+
+<section class="view" id="reminders" hidden>
+<h2>Reminders</h2><p class="mute">Your dates, soonest first. Automatic SMS and WhatsApp alerts are not live yet.</p>
+<div id="due"></div>
+</section>
+<section class="view" id="inspector" hidden><h2>Inspector view</h2><p class="mute">Read-only summary to show an officer.</p><div id="insp"></div></section>
+<section class="view" id="people" hidden><h2>Staff</h2><p class="mute">Food handlers and certificate expiry dates.</p><form id="sf"><label>Name<input id="sn" required></label><label>Role<input id="sr" required></label><label>Certificate expiry<input id="se" type="date"></label><button class="btn">Add staff member</button></form><div id="team"></div></section>
+<section class="view" id="fixes" hidden><h2>Fix actions</h2><p class="mute">Who fixes each gap, by when and at what cost.</p><div id="acts"></div></section>
+<section class="view" id="help" hidden><h2>Get help</h2><p class="mute">This opens WhatsApp with your request ready to send.</p><form id="hf"><label>Service<select id="hs"><option>Fumigation</option><option>Cleaning</option><option>Staff training</option><option>Safety or fire audit</option></select></label><label>Details<input id="hn" placeholder="What do you need, and when?"></label><button class="btn">Request help</button></form></section>
+<section class="view" id="plan" hidden><h2>Payment</h2><p class="mute">Preview only. No money moves and references are not verified.</p><form id="pf"><label>Plan<select id="pl"><option value="750">Single eatery</option><option value="3000">Several branches (from)</option></select></label><label>Amount (KSh)<input id="pa" readonly value="750"></label><label>M-Pesa reference<input id="pr" required></label><label>Date<input id="pd" type="date" required></label><button class="btn">Record payment</button></form><div id="pays"></div></section>
+<section class="view" id="account" hidden>
+<h2>Account</h2>
+<p class="mute">Sign in to save and restore your Tayari data across devices.</p>
+<div id="authSignedOut" class="card" style="margin-top:16px">
+<form id="authForm">
+<label>Email<input id="authEmail" type="email" autocomplete="email" required></label>
+<label>Password<input id="authPassword" type="password" autocomplete="current-password" minlength="6" required></label>
+</form>
+<div class="row"><button class="btn" id="authSignIn" type="button">Sign in</button><button class="btn ghost" id="authSignUp" type="button">Create account</button></div>
+</div>
+<div id="authSignedIn" class="card" style="margin-top:16px" hidden>
+<p id="authUser" style="font-weight:700"></p>
+<p class="mute" id="authSaveStatus">Not synced yet</p>
+<div class="row"><button class="btn ghost" id="authSignOut" type="button">Sign out</button></div>
+</div>
+<p id="authMessage" class="mute" style="margin-top:14px"></p>
+</section>
+<section class="view" id="admin" hidden><h2>Admin: rules and fees</h2><p class="mute">Preview with no login. Changes apply to this device only.</p><div id="adm"></div></section>
+</main>
+<footer class="wrap">Early preview. Automatic reminders and document storage are not live yet. Payments remain preview-only. Tayari is not a government service.</footer>
+<script>
+const $=i=>document.getElementById(i),KEY='tayari-v1',fields=['name','area','seats','staff'],boxes=['alc','mus','tra'],photos={};let d={};
+const k=n=>'KSh '+n.toLocaleString('en-KE');
+/* Browser state is retained locally and synced to Supabase when signed in. */
+function load(){try{const o=JSON.parse(localStorage.getItem(KEY));if(!o)return;d=o.d||{};fields.forEach(f=>{if(o[f]!=null)$(f).value=o[f]});boxes.forEach(b=>$(b).checked=!!o[b])}catch(e){}}
+function save(){try{const o={d};fields.forEach(f=>o[f]=$(f).value);boxes.forEach(b=>o[b]=$(b).checked);localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}}
+function items(){
+const s=+$('seats').value,n=Math.min(50,Math.max(1,+$('staff').value||1));
+const a=[['permit','Trade licence',k([15000,25000,30000,40000][s])],['fire','County fire charge',k([4500,10000,20000,25000][s])],['hyg','Food hygiene and premises health approval','Confirm fee with county'],['med','Food handler certificates (earliest expiry)',k(n*1000)+' for '+n+' staff'],['pest','Pest control record','Provider quote'],['ext','Fire extinguisher service','Provider quote'],['reg','DOSHS workplace registration','About '+k(2000)+' a year'],['osh','Safety and health audit','Adviser quote'],['fsa','Fire safety audit','Auditor quote'],['odpc','Data protection registration','Check if it applies. From '+k(4000)],['kra','KRA PIN and eTIMS invoicing','Tick when set up',1]];
+if($('alc').checked)a.push(['liq','Liquor licence','Confirm fee with county']);
+if($('mus').checked)a.push(['music','Music copyright licence','Confirm fee']);
+if($('tra').checked)a.push(['tour','TRA licence','Fee depends on turnover']);
+return a.map(([id,name,fee,tick])=>{const v=d[id];let st='gap',note=tick?'Not set up':'No date yet',days=null;
+if(v&&tick){st='ok';note='Done'}else if(v){days=Math.round((new Date(v+'T00:00')-new Date(new Date().toDateString()))/864e5);st=days<0?'gap':days<=30?'soon':'ok';note=days<0?'Expired':days==0?'Expires today':days==1?'1 day left':days+' days left'}
+return{id,name,fee,tick,v,st,note,days}})}
+const col=a=>`--c:var(--${a.st=='ok'?'mint':a.st=='soon'?'sun':'coral'})`;
+const card=(a,tools='')=>`<div class="item" style="${col(a)}"><div><strong>${a.name}</strong><small>${a.fee}</small></div><em>${a.note}</em>${tools}</div>`;
+function summary(){
+const all=items(),n=s=>all.filter(a=>a.st==s).length,p=Math.round((n('ok')+n('soon')/2)/all.length*100);
+$('pct').textContent=p+'%';$('arc').style.strokeDashoffset=540*(1-p/100);
+$('hello').textContent=$('name').value||'Dashboard';
+$('msg').textContent=p==100?'Tayari! Ready for a visit.':p>=60?'Nearly there':'Gaps to fix';
+$('counts').textContent=`${n('ok')} in order, ${n('soon')} due soon, ${n('gap')} to fix`;
+const todo=all.filter(a=>a.st!='ok').sort((x,y)=>(x.days??1e9)-(y.days??1e9));
+$('next').innerHTML=todo.slice(0,3).map(a=>card(a)).join('')||'<p class="mute">Nothing to fix.</p>';
+$('share').href='https://wa.me/?text='+encodeURIComponent('My Tayari fix list:\n'+todo.map(a=>'- '+a.name+': '+a.note).join('\n'));
+$('due').innerHTML=all.filter(a=>a.days!=null).sort((x,y)=>x.days-y.days).map(a=>card(a)).join('')||'<p class="mute" style="margin-top:14px">No dates yet. Add them on the Checklist screen.</p>'}
+function list(){$('list').innerHTML=items().map(a=>card(a,`<div class="tools">${a.tick?`<label class="chk"><input type="checkbox" data-id="${a.id}" ${a.v?'checked':''}>Set up</label>`:`<input type="date" data-id="${a.id}" value="${a.v||''}" aria-label="${a.name} expiry date">`}<input type="file" accept="image/*" data-photo="${a.id}" aria-label="Photo for ${a.name}">${photos[a.id]?`<img src="${photos[a.id]}" alt="Saved photo">`:''}</div>`)).join('')}
+function route(){const h=location.hash.slice(1),v=$(h)&&$(h).classList.contains('view')?h:'home';
+document.querySelectorAll('.view').forEach(s=>s.hidden=s.id!=v);
+document.querySelectorAll('nav a').forEach(a=>a.hash=='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+list();summary();scrollTo(0,0)}
+$('list').onchange=async e=>{
+  const t=e.target;
+  if(t.dataset.photo){
+    const f=t.files[0];if(!f)return;
+    const localReader=new FileReader();
+    localReader.onload=()=>{photos[t.dataset.photo]=localReader.result;list()};
+    localReader.readAsDataURL(f);
+    const {data:{session}}=await tayariSupabase?.auth.getSession?.()||{data:{}};
+    if(!session)return;
+    if(!currentEateryId)await saveCloudState();
+    if(!currentEateryId)return;
+    const ext=(f.name.split('.').pop()||'jpg').toLowerCase().replace(/[^a-z0-9]/g,'');
+    const path=`${session.user.id}/${currentEateryId}/${t.dataset.photo}-${Date.now()}.${ext}`;
+    const upload=await tayariSupabase.storage.from('tayari-documents').upload(path,f,{contentType:f.type,upsert:false});
+    if(upload.error){authMessage(upload.error.message,true);return;}
+    const record=await tayariSupabase.from('eatery_documents').insert({
+      eatery_id:currentEateryId,requirement_code:t.dataset.photo,
+      storage_path:path,mime_type:f.type,file_name:f.name
+    });
+    if(record.error){authMessage(record.error.message,true);return;}
+    $('authSaveStatus').textContent='Document saved';
+    authMessage('Document saved to Supabase.');
+    return;
+  }
+  d[t.dataset.id]=t.type=='checkbox'?t.checked:t.value;save();list();summary();
+};
+$('form').oninput=save;$('form').onsubmit=e=>e.preventDefault();
+$('clear').onclick=()=>{d={};save();list();summary()};
+addEventListener('hashchange',route);load();route();
+</script>
+<script>
+let x={staff:[],act:{},pay:[],req:{},iss:{}};
+fields.push('type','floor','phone');
+const esc=t=>String(t??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const LAW='https://nairobiassembly.go.ke/ncca/wp-content/uploads/act/2026/The-Nairobi-City-County-Finance-Act-2026_compressed-1.pdf';
+const INFO={permit:['Nairobi County','All businesses','1 year',LAW],fire:['Nairobi County','All businesses','1 year',LAW],hyg:['County Public Health','Food businesses','Confirm',LAW],med:['County Public Health','Every food handler','Confirm',LAW],pest:['Licensed provider','Food premises','Confirm',''],ext:['Fire service provider','All premises','Confirm',''],reg:['DOSHS','Workplaces','1 year','https://www.doshmis.go.ke/'],osh:['DOSHS adviser','Workplaces','1 year','https://leadafrik.com/compliance/kenya/workplace-safety'],fsa:['DOSHS auditor','Workplaces','1 year','https://leadafrik.com/compliance/kenya/workplace-safety'],odpc:['ODPC','Depends on size and sector','2 years','https://www.odpc.go.ke/faqs/'],kra:['KRA','Businesses','Ongoing',''],liq:['Nairobi County','Alcohol sellers','Confirm',''],music:['Licensing body','Premises playing music','Confirm',''],tour:['Tourism Regulatory Authority','Some food businesses','Ends 31 December','']};
+const KEYS=['office','who','valid','src','checked','fee'];
+const load0=load;load=()=>{load0();try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&o.x)Object.assign(x,o.x)}catch(e){}};
+save=()=>{try{const o={d,x};fields.forEach(f=>o[f]=$(f).value);boxes.forEach(b=>o[b]=$(b).checked);localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}};
+const items0=items;items=()=>items0().map(a=>{const i=INFO[a.id];const m={office:i[0],who:i[1],valid:i[2],src:i[3],checked:'Not confirmed with office',...x.req[a.id]};a={...a,...m,fee:m.fee||a.fee};
+if(a.id=='med'&&x.staff.length){const ds=x.staff.map(p=>p.exp);if(ds.some(e=>!e))Object.assign(a,{st:'gap',note:'Staff date missing',days:null,v:''});else{const e=ds.sort()[0],n=Math.round((new Date(e+'T00:00')-new Date(new Date().toDateString()))/864e5);Object.assign(a,{v:e,days:n,st:n<0?'gap':n<=30?'soon':'ok',note:n<0?'Expired':n+' days left'})}if(!x.req.med?.fee)a.fee=k(x.staff.length*1000)+' for '+x.staff.length+' staff'}return a});
+const list0=list;list=()=>{list0();const all=items();document.querySelectorAll('#list .item').forEach((el,i)=>{const a=all[i],link=/^https:\/\//.test(a.src)?` <a style="color:var(--mint)" target="_blank" rel="noopener" href="${esc(a.src)}">Source</a>`:'';
+el.querySelector('small').insertAdjacentHTML('afterend',`<small>${esc(a.office)}. Applies to: ${esc(a.who)}. Valid: ${esc(a.valid)}. Checked: ${esc(a.checked)}.${link}</small>`);
+if(!a.tick)el.querySelector('.tools').insertAdjacentHTML('beforeend',`<label>Issued<input type="date" data-iss="${a.id}" value="${x.iss[a.id]||''}"></label>`);
+if(a.id=='med'&&x.staff.length){const t=el.querySelector('input[type=date]');t.disabled=true;t.value=a.v||''}})};
+const change0=$('list').onchange;$('list').onchange=e=>{const i=e.target.dataset.iss;if(i){x.iss[i]=e.target.value;save();return}change0(e)};
+const sum0=summary;summary=()=>{sum0();const all=items(),c=n=>all.filter(n).length;
+$('counts').textContent=`${c(a=>a.st=='ok')} valid, ${c(a=>a.st=='soon')} expiring, ${c(a=>a.note=='Expired')} expired, ${c(a=>a.st=='gap'&&a.note!='Expired')} missing`;
+$('insp').innerHTML=`<div class="card" style="margin-top:14px"><h3>${esc($('name').value||'Business name not set')}</h3><p class="mute">${esc($('type').value)}, ${esc($('area').value||'sub-county not set')}. ${esc($('seats').selectedOptions[0].text)} seats. ${esc($('phone').value)}</p></div>`+all.map(a=>card(a,`<div class="tools"><span>Issued: ${x.iss[a.id]||'not set'}. Expires: ${a.tick?'not applicable':a.v||'not set'}</span>${photos[a.id]?`<img src="${photos[a.id]}" alt="Document">`:''}</div>`)).join('');
+$('team').innerHTML=x.staff.map((p,i)=>`<div class="item" style="--c:var(--mint)"><div><strong>${esc(p.name)}</strong><small>${esc(p.role)}. Certificate expires: ${p.exp||'not set'}</small></div><button class="btn ghost" data-del="${i}">Remove</button></div>`).join('');
+$('acts').innerHTML=all.filter(a=>a.st!='ok').map(a=>{const t=x.act[a.id]||{},f=(n,l,type)=>`<label>${l}<input type="${type}" data-a="${a.id}" data-f="${n}" value="${esc(t[n])}"></label>`;return card(a,`<div class="tools">${f('who','Person responsible','text')}${f('due','Due date','date')}${f('cost','Cost (KSh)','number')}<label class="chk"><input type="checkbox" data-a="${a.id}" data-f="done" ${t.done?'checked':''}>Done</label></div>`)}).join('')||'<p>Nothing to fix.</p>';
+$('pays').innerHTML=x.pay.map(p=>`<div class="item" style="--c:var(--sun)"><div><strong>${esc(p.plan)}: KSh ${esc(p.amt)}</strong><small>${esc(p.ref)}, ${esc(p.date)}</small></div><em>Unverified</em></div>`).join('');
+$('adm').innerHTML=all.map(a=>`<details class="card" style="margin-top:10px"><summary>${a.name}</summary><form>${KEYS.map(n=>`<label>${{office:'Office',who:'Applies to',valid:'Validity',src:'Source link',checked:'Date last checked',fee:'Fee'}[n]}<input data-r="${a.id}" data-f="${n}" value="${esc(a[n])}"></label>`).join('')}</form></details>`).join('')};
+$('acts').onchange=e=>{const t=e.target,a=x.act[t.dataset.a]??={};a[t.dataset.f]=t.type=='checkbox'?t.checked:t.value;save()};
+$('adm').onchange=e=>{const t=e.target;(x.req[t.dataset.r]??={})[t.dataset.f]=t.value;save()};
+$('adm').onsubmit=e=>e.preventDefault();
+$('sf').onsubmit=e=>{e.preventDefault();x.staff.push({name:$('sn').value,role:$('sr').value,exp:$('se').value});$('staff').value=x.staff.length;save();e.target.reset();summary()};
+$('team').onclick=e=>{const i=e.target.dataset.del;if(i!=null){x.staff.splice(i,1);save();summary()}};
+$('pl').onchange=()=>$('pa').value=$('pl').value;
+$('pf').onsubmit=e=>{e.preventDefault();x.pay.push({plan:$('pl').selectedOptions[0].text,amt:$('pa').value,ref:$('pr').value,date:$('pd').value});save();e.target.reset();$('pa').value=750;summary()};
+$('hf').onsubmit=async e=>{
+  e.preventDefault();
+  const {data:{session}}=await tayariSupabase.auth.getSession();
+  if(session){
+    if(!currentEateryId)await saveCloudState();
+    if(currentEateryId){
+      await tayariSupabase.from('help_requests').insert({
+        eatery_id:currentEateryId,owner_id:session.user.id,
+        service:$('hs').value,details:$('hn').value||''
+      });
+    }
+  }
+  window.open('https://wa.me/254713093046?text='+encodeURIComponent(`Tayari help request\nService: ${$('hs').value}\nBusiness: ${$('name').value}, ${$('area').value}\nDetails: ${$('hn').value}`),'_blank','noopener');
+};
+$('form').oninput=save;load();route();
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL='https://cgyqciymycnvgiaqnukd.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY='sb_publishable_vwAnzCxBPKS8B5Q8CbSgmw_WiWF_17n';
+const tayariSupabase=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+let cloudSaveTimer=null;
+let currentEateryId=null;
+
+function authMessage(message,isError=false){
+  const el=$('authMessage');
+  el.textContent=message;
+  el.style.color=isError?'var(--coral)':'var(--mute)';
+}
+
+function updateAuthUI(session){
+  const signedIn=!!session;
+  $('authSignedOut').hidden=signedIn;
+  $('authSignedIn').hidden=!signedIn;
+  if(signedIn){
+    $('authUser').textContent=session.user.email||session.user.phone||'Signed in';
+  }
+}
+
+async function saveCloudState(){
+  const {data:{session}}=await tayariSupabase.auth.getSession();
+  if(!session)return;
+  $('authSaveStatus').textContent='Saving...';
+
+  const eatery={owner_id:session.user.id,name:$('name').value||'',subcounty:$('area').value||'',seat_band:+$('seats').value,
+    business_type:$('type').value,floor_area:$('floor').value?+$('floor').value:null,owner_phone:$('phone').value||'',
+    food_handlers:Math.min(50,Math.max(1,+$('staff').value||1)),serves_alcohol:$('alc').checked,
+    plays_music:$('mus').checked,needs_tourism_licence:$('tra').checked};
+
+  const profile={user_id:session.user.id,display_name:$('name').value||session.user.email||'Vendor',phone:$('phone').value||''};
+  const profileResult=await tayariSupabase.from('vendor_profiles').upsert(profile,{onConflict:'user_id'});
+  if(profileResult.error){
+    authMessage(profileResult.error.message,true);
+    $('authSaveStatus').textContent='Not synced';
+    return;
+  }
+
+  const eateryResult=await tayariSupabase.from('eateries').upsert(eatery,{onConflict:'owner_id'}).select('id').single();
+  if(eateryResult.error){
+    authMessage(eateryResult.error.message,true);
+    $('authSaveStatus').textContent='Not synced';
+    return;
+  }
+  currentEateryId=eateryResult.data.id;
+
+  const {data:catalog,error:catalogError}=await tayariSupabase.from('requirement_catalog').select('code,tick_when_done').order('sort_order');
+  if(catalogError){
+    authMessage(catalogError.message,true);
+    $('authSaveStatus').textContent='Not synced';
+    return;
+  }
+
+  const activeCatalog=catalog.filter(a=>{
+    if(a.code==='liq')return eatery.serves_alcohol;
+    if(a.code==='music')return eatery.plays_music;
+    if(a.code==='tour')return eatery.needs_tourism_licence;
+    return true;
+  });
+  const requirementRows=activeCatalog.map(a=>({
+    eatery_id:currentEateryId,requirement_code:a.code,
+    expiry_date:a.tick_when_done?null:(d[a.code]||null),
+    issued_date:x.iss[a.code]||null,is_done:a.tick_when_done?!!d[a.code]:false
+  }));
+
+  await tayariSupabase.from('eatery_requirements').delete().eq('eatery_id',currentEateryId);
+  if(requirementRows.length){
+    const reqResult=await tayariSupabase.from('eatery_requirements').upsert(requirementRows,{onConflict:'eatery_id,requirement_code'});
+    if(reqResult.error){authMessage(reqResult.error.message,true);$('authSaveStatus').textContent='Not synced';return;}
+  }
+
+  await tayariSupabase.from('staff_members').delete().eq('eatery_id',currentEateryId);
+  if(x.staff.length){
+    const staffRows=x.staff.map(p=>({eatery_id:currentEateryId,name:p.name,role:p.role,certificate_expiry:p.exp||null}));
+    const staffResult=await tayariSupabase.from('staff_members').insert(staffRows);
+    if(staffResult.error){authMessage(staffResult.error.message,true);$('authSaveStatus').textContent='Not synced';return;}
+  }
+
+  await tayariSupabase.from('fix_actions').delete().eq('eatery_id',currentEateryId);
+  const actionRows=Object.entries(x.act).map(([requirementCode,a])=>({
+    eatery_id:currentEateryId,requirement_code:requirementCode,assigned_to:a.who||null,
+    due_date:a.due||null,estimated_cost:a.cost?+a.cost:null,is_done:!!a.done
+  }));
+  if(actionRows.length){
+    const actionResult=await tayariSupabase.from('fix_actions').upsert(actionRows,{onConflict:'eatery_id,requirement_code'});
+    if(actionResult.error){authMessage(actionResult.error.message,true);$('authSaveStatus').textContent='Not synced';return;}
+  }
+
+  await tayariSupabase.from('payment_records').delete().eq('eatery_id',currentEateryId);
+  if(x.pay.length){
+    const paymentRows=x.pay.map(p=>({eatery_id:currentEateryId,plan_name:p.plan,amount:+p.amt,
+      mpesa_reference:p.ref,payment_date:p.date,verification_status:'unverified'}));
+    const paymentResult=await tayariSupabase.from('payment_records').insert(paymentRows);
+    if(paymentResult.error){authMessage(paymentResult.error.message,true);$('authSaveStatus').textContent='Not synced';return;}
+  }
+
+  $('authSaveStatus').textContent='Saved to Supabase';
+}
+
+function queueCloudSave(){
+  clearTimeout(cloudSaveTimer);
+  cloudSaveTimer=setTimeout(saveCloudState,350);
+}
+
+async function loadCloudState(){
+  const {data:{session}}=await tayariSupabase.auth.getSession();
+  if(!session){
+    updateAuthUI(null);
+    return;
+  }
+  updateAuthUI(session);
+  $('authSaveStatus').textContent='Loading...';
+  const {data:eatery,error}=await tayariSupabase.from('eateries').select('*').eq('owner_id',session.user.id).maybeSingle();
+  if(error){
+    authMessage(error.message,true);
+    $('authSaveStatus').textContent='Not synced';
+    return;
+  }
+  if(!eatery){
+    $('authSaveStatus').textContent='No saved eatery yet';
+    await saveCloudState();
+    return;
+  }
+
+  currentEateryId=eatery.id;
+  $('name').value=eatery.name||'';$('area').value=eatery.subcounty||'';$('seats').value=String(eatery.seat_band);
+  $('type').value=eatery.business_type||'Restaurant';$('floor').value=eatery.floor_area??'';$('phone').value=eatery.owner_phone||'';
+  $('staff').value=String(eatery.food_handlers||4);$('alc').checked=!!eatery.serves_alcohol;$('mus').checked=!!eatery.plays_music;$('tra').checked=!!eatery.needs_tourism_licence;
+
+  d={};x={staff:[],act:{},pay:[],req:{},iss:{}};
+  const [{data:requirements},{data:staff},{data:actions},{data:payments},{data:catalog},{data:documents}] = await Promise.all([
+    tayariSupabase.from('eatery_requirements').select('*').eq('eatery_id',eatery.id),
+    tayariSupabase.from('staff_members').select('*').eq('eatery_id',eatery.id).order('created_at'),
+    tayariSupabase.from('fix_actions').select('*').eq('eatery_id',eatery.id),
+    tayariSupabase.from('payment_records').select('*').eq('eatery_id',eatery.id).order('created_at',{ascending:false}),
+    tayariSupabase.from('requirement_catalog').select('*').order('sort_order'),
+    tayariSupabase.from('eatery_documents').select('*').eq('eatery_id',eatery.id).order('created_at',{ascending:false})
+  ]);
+  (requirements||[]).forEach(r=>{
+    d[r.requirement_code]=r.is_done?'true':(r.expiry_date||'');
+    if(r.issued_date)x.iss[r.requirement_code]=r.issued_date;
+  });
+  (catalog||[]).forEach(r=>{
+    x.req[r.code]={office:r.office,who:r.applies_to,valid:r.validity,src:r.source_url||'',checked:r.checked_at||'Not confirmed with office',fee:r.fee_text||''};
+  });
+  (staff||[]).forEach(p=>x.staff.push({name:p.name,role:p.role,exp:p.certificate_expiry||''}));
+  (actions||[]).forEach(a=>x.act[a.requirement_code]={who:a.assigned_to||'',due:a.due_date||'',cost:a.estimated_cost??'',done:!!a.is_done});
+  (payments||[]).forEach(p=>x.pay.push({plan:p.plan_name,amt:String(p.amount),ref:p.mpesa_reference,date:p.payment_date}));
+  for(const document of (documents||[])){
+    if(photos[document.requirement_code])continue;
+    const signed=await tayariSupabase.storage.from('tayari-documents').createSignedUrl(document.storage_path,3600);
+    if(!signed.error)photos[document.requirement_code]=signed.data.signedUrl;
+  }
+
+  const state={d,x};
+  fields.forEach(f=>{state[f]=$('form')&&$(f)?$(f).value:''});
+  boxes.forEach(b=>state[b]=$('form')&&$(b)?$(b).checked:false);
+  localStorage.setItem(KEY,JSON.stringify(state));
+  load();
+  route();
+  $('authSaveStatus').textContent='Loaded from Supabase';
+}
+
+const localSave=save;
+save=function(){
+  localSave();
+  queueCloudSave();
+};
+
+$('authForm').onsubmit=e=>e.preventDefault();
+$('authSignIn').onclick=async()=>{
+  authMessage('Signing in...');
+  const {error}=await tayariSupabase.auth.signInWithPassword({
+    email:$('authEmail').value,
+    password:$('authPassword').value
+  });
+  if(error)authMessage(error.message,true);
+  else authMessage('Signed in.');
+};
+$('authSignUp').onclick=async()=>{
+  authMessage('Creating account...');
+  const {data,error}=await tayariSupabase.auth.signUp({
+    email:$('authEmail').value,
+    password:$('authPassword').value
+  });
+  if(error)authMessage(error.message,true);
+  else if(data.session)authMessage('Account created and signed in.');
+  else authMessage('Check your email to confirm your account.');
+};
+$('authSignOut').onclick=async()=>{
+  const {error}=await tayariSupabase.auth.signOut();
+  if(error)authMessage(error.message,true);
+  else{
+    updateAuthUI(null);
+    authMessage('Signed out.');
+  }
+};
+
+tayariSupabase.auth.onAuthStateChange((_event,session)=>{
+  updateAuthUI(session);
+  if(session)loadCloudState();
+});
+loadCloudState();
+</script>
+</body>
+</html>
