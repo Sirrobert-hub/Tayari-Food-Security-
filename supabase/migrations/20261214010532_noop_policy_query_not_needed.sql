@@ -1,0 +1,1 @@
+-- Intentionally no-op validation placeholder.

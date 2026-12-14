@@ -1,17 +1,153 @@
 <!doctype html>
 <html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Your readiness dashboard — Tayari</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css"></head>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your readiness dashboard — Tayari Kenya</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
 <body data-page="dashboard">
-  <header class="site-header"><div class="container nav-shell"><a class="brand" href="index.html"><span class="brand-mark">T</span><span>Tayari</span></a><nav class="main-nav"><a class="nav-link" href="index.html">Home</a><a class="nav-link active" href="dashboard.html">Dashboard</a><a class="nav-link" href="checklist.html">Checklist</a><a class="nav-link" href="staff.html">Staff</a><a class="nav-link" href="subscribe.html">Plans</a></nav><a class="button button-small account-link" href="account.html">Account</a></div></header>
-  <main class="container app-page">
-    <div class="page-heading"><div><p class="eyebrow">Operations view</p><h1 id="dashboardTitle">Your readiness.</h1></div><p id="dashboardSubtitle">A clear view of what is complete, urgent and missing.</p></div>
+  <header class="site-header">
+    <div class="container nav-shell">
+      <a class="brand" href="index.html" aria-label="Tayari Kenya home">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2L14.6 9.4L22 12L14.6 14.6L12 22L9.4 14.6L2 12L9.4 9.4L12 2Z" fill="currentColor"/></svg></span>
+        <span>Tayari Kenya</span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation"><span>Menu</span><i aria-hidden="true"></i></button>
+      <nav class="main-nav" id="primary-navigation" aria-label="Main navigation">
+        <a class="nav-link" href="index.html">Home</a>
+        <a class="nav-link" href="services.html">Services</a>
+        <a class="nav-link" href="subscribe.html">Plans &amp; checklist</a>
+        <a class="nav-link" href="contact.html">Contact</a>
+        <a class="nav-link active workspace-nav-link" href="dashboard.html" aria-current="page">Workspace</a>
+      </nav>
+      <a class="account-link" href="account.html" data-signed-out-label="Login / Register">My account</a>
+    </div>
+  </header>
+
+  <main class="container app-page" id="vendorWorkspace" hidden>
+    <nav class="workspace-subnav" aria-label="Workspace sections">
+      <a class="active" aria-current="page" href="dashboard.html">Dashboard</a>
+      <a href="checklist.html">My checklist</a>
+      <a href="staff.html">Staff records</a>
+      <a href="setup.html">Business profile</a>
+    </nav>
+    <div class="page-heading">
+      <div><p class="eyebrow">Operations view</p><h1 id="dashboardTitle">Your readiness.</h1></div>
+      <p id="dashboardSubtitle">A clear view of what is complete, documented, urgent and missing.</p>
+    </div>
+
     <section class="dashboard-grid">
-      <div class="score-panel"><div class="score-ring large"><span><b id="dashboardScore">0%</b><small>ready</small></span></div><div><p class="eyebrow eyebrow-light">Readiness score</p><h2 id="readinessLabel">Getting started</h2><p id="readinessCounts" class="muted-light">Complete your eatery profile</p></div></div>
-      <aside class="deadline-panel"><p class="eyebrow">Next deadlines</p><div id="deadlineList"><p class="muted">No dates added yet.</p></div></aside>
+      <div class="score-panel">
+        <div class="score-ring large"><span><b id="dashboardScore">0%</b><small>ready</small></span></div>
+        <div>
+          <p class="eyebrow">Readiness score</p>
+          <h2 id="readinessLabel">Getting started</h2>
+          <p id="readinessCounts" class="muted-light">Complete your eatery profile</p>
+          <div class="button-row">
+            <a class="button button-small" href="setup.html">Edit profile</a>
+            <a class="button button-secondary button-small" href="checklist.html">Upload documents</a>
+          </div>
+        </div>
+      </div>
+      <aside class="deadline-panel">
+        <p class="eyebrow eyebrow-amber">Next deadlines</p>
+        <div id="deadlineList"><p class="muted">No expiry dates added yet.</p></div>
+      </aside>
     </section>
-    <div class="section-heading compact"><div><p class="eyebrow">Priority actions</p><h2>Fix these next.</h2></div><a class="text-link" href="checklist.html">Open checklist →</a></div>
+
+    <section class="kpi-strip" aria-label="Workspace overview metrics">
+      <article class="kpi-card">
+        <small>Document coverage</small>
+        <strong id="kpiDocs">0 / 0</strong>
+        <span>Requirements with proof uploaded</span>
+      </article>
+      <article class="kpi-card">
+        <small>Food-handler register</small>
+        <strong id="kpiStaff">0 / 4 logged</strong>
+        <span>Staff records vs profile target</span>
+      </article>
+      <article class="kpi-card">
+        <small>Pending action budget</small>
+        <strong id="kpiBudget">KSh 0</strong>
+        <span>Estimated cost across open items</span>
+      </article>
+    </section>
+
+    <div class="section-heading compact">
+      <div><p class="eyebrow">Priority actions</p><h2>Fix these next.</h2></div>
+      <a class="text-link" href="checklist.html">Open checklist &amp; vault →</a>
+    </div>
     <div id="priorityList" class="priority-list"></div>
+
+    <section class="workspace-support-grid">
+      <form id="helpRequestForm" class="content-card contact-form">
+        <p class="eyebrow eyebrow-amber">Inspection support desk</p>
+        <h3>Request guidance from Tayari Kenya</h3>
+        <label>Topic
+          <select id="helpService" required>
+            <option value="UBP & County Trade Permit">UBP &amp; County Trade Permit</option>
+            <option value="Food Handler Medicals">Food Handler Medicals</option>
+            <option value="Fire & DOSHS Audit">Fire &amp; DOSHS Audit</option>
+            <option value="Document Verification">Document Verification</option>
+            <option value="General Readiness">General Readiness</option>
+          </select>
+        </label>
+        <label>Details
+          <textarea id="helpDetails" rows="3" maxlength="800" placeholder="Share which permit, sub-county or inspection question you need help with…"></textarea>
+        </label>
+        <button class="button button-small" type="submit">Submit request →</button>
+        <p class="sync-message" id="helpRequestStatus" role="status"></p>
+      </form>
+
+      <aside class="content-card">
+        <p class="eyebrow">Your support tickets</p>
+        <h3>Recent requests</h3>
+        <div id="helpRequestList" class="help-ticket-list"><p class="muted">No support requests submitted yet.</p></div>
+      </aside>
+    </section>
   </main>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="app.js"></script>
+
+  <section class="container access-guard" id="workspaceAccess" role="status" aria-live="polite">
+    <p class="eyebrow">Vendor workspace</p>
+    <h1>Checking subscription access…</h1>
+    <p class="access-guard-message">Please wait while Tayari Kenya checks your account.</p>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <a class="brand" href="index.html">
+          <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2L14.6 9.4L22 12L14.6 14.6L12 22L9.4 14.6L2 12L9.4 9.4L12 2Z" fill="currentColor"/></svg></span>
+          <span>Tayari Kenya</span>
+        </a>
+        <p>Practical inspection readiness for Nairobi food businesses.</p>
+      </div>
+      <div>
+        <strong>Explore</strong>
+        <a href="index.html">Home</a>
+        <a href="services.html">Services</a>
+        <a href="subscribe.html">Plans &amp; checklist</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <div>
+        <strong>Your workspace</strong>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="checklist.html">My checklist</a>
+        <a href="staff.html">Staff records</a>
+        <a href="setup.html">Business profile</a>
+        <a href="account.html">Account</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-client.js"></script>
+  <script src="app.js"></script>
+  <script src="access-gate.js"></script>
+  <script src="ui.js" defer></script>
 </body>
 </html>

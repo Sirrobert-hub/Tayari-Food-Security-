@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Contact Tayari Kenya about inspection readiness for your Nairobi food business.">
+  <title>Contact — Tayari Kenya</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="contact">
+  <header class="site-header">
+    <div class="container nav-shell">
+      <a class="brand" href="index.html" aria-label="Tayari Kenya home">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2L14.6 9.4L22 12L14.6 14.6L12 22L9.4 14.6L2 12L9.4 9.4L12 2Z" fill="currentColor"/></svg></span>
+        <span>Tayari Kenya</span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation"><span>Menu</span><i aria-hidden="true"></i></button>
+      <nav class="main-nav" id="primary-navigation" aria-label="Main navigation">
+        <a class="nav-link" href="index.html">Home</a>
+        <a class="nav-link" href="services.html">Services</a>
+        <a class="nav-link" href="subscribe.html">Plans &amp; checklist</a>
+        <a class="nav-link active" href="contact.html" aria-current="page">Contact</a>
+        <a class="nav-link workspace-nav-link" href="dashboard.html" hidden>Workspace</a>
+      </nav>
+      <a class="account-link" href="account.html" data-signed-out-label="Login / Register">Login / Register</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container page-hero-grid">
+        <div><p class="eyebrow">Contact Tayari Kenya</p><h1>Tell us what your <span>business needs.</span></h1></div>
+        <p>Questions about getting organised, a checklist item or a multi-location plan? Send a message and we’ll take it from there.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container contact-layout">
+        <aside class="contact-card">
+          <p class="eyebrow eyebrow-amber">Talk with us</p>
+          <h2>Start with a message.</h2>
+          <p>Use WhatsApp to ask about Tayari Kenya, request M-Pesa payment details, or share what is difficult to keep track of in your business.</p>
+          <a class="contact-number" href="https://wa.me/254713093046" target="_blank" rel="noopener">+254 713 093 046 <span aria-hidden="true">↗</span></a>
+          <p class="contact-note">Messages open directly in WhatsApp so you can review and send them privately—this page does not save form entries to a server.</p>
+        </aside>
+
+        <form class="contact-form" id="contactForm">
+          <p class="eyebrow">Write a message</p>
+          <label>Your name<input name="name" autocomplete="name" required maxlength="80" placeholder="Name"></label>
+          <label>Business name <span class="optional">(optional)</span><input name="business" autocomplete="organization" maxlength="100" placeholder="Business or eatery"></label>
+          <label>Email or phone <span class="optional">(optional)</span><input name="contact" autocomplete="email" placeholder="How can we reply?"></label>
+          <label>Your message<textarea name="message" rows="5" required maxlength="1200" placeholder="What would you like help with?"></textarea></label>
+          <button class="button" type="submit">Continue to WhatsApp <span aria-hidden="true">↗</span></button>
+          <p class="contact-note" id="contactMessage" role="status">Your message will open as a draft in WhatsApp for you to review and send.</p>
+          <a class="text-link" id="contactFallback" href="#" target="_blank" rel="noopener" hidden>Open WhatsApp draft ↗</a>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <a class="brand" href="index.html">
+          <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2L14.6 9.4L22 12L14.6 14.6L12 22L9.4 14.6L2 12L9.4 9.4L12 2Z" fill="currentColor"/></svg></span>
+          <span>Tayari Kenya</span>
+        </a>
+        <p>Practical inspection readiness for Nairobi food businesses.</p>
+      </div>
+      <div>
+        <strong>Explore</strong>
+        <a href="index.html">Home</a>
+        <a href="services.html">Services</a>
+        <a href="subscribe.html">Plans &amp; checklist</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <div>
+        <strong>Vendor access</strong>
+        <a href="account.html">Sign in / Create account</a>
+        <a href="subscribe.html#activate">Submit M-Pesa payment</a>
+      </div>
+    </div>
+  </footer>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-client.js"></script>
+  <script src="ui.js" defer></script>
+</body>
+</html>

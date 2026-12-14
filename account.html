@@ -1,32 +1,126 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Your Tayari account</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your Tayari Kenya account</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body data-page="account">
-  <header class="site-header"><div class="container nav-shell"><a class="brand" href="index.html"><span class="brand-mark">T</span><span>Tayari</span></a><nav class="main-nav" aria-label="Main navigation"><a class="nav-link" href="index.html">Home</a><a class="nav-link" href="dashboard.html">Dashboard</a><a class="nav-link" href="checklist.html">Checklist</a><a class="nav-link" href="staff.html">Staff</a><a class="nav-link" href="subscribe.html">Plans</a></nav><a class="button button-small account-link" href="account.html">Account</a></div></header>
-  <main class="auth-page"><div class="container auth-grid">
-    <aside class="auth-story"><p class="eyebrow eyebrow-light">Vendor workspace</p><h1>Your readiness, organised.</h1><p>Sign in or create an account to save eatery details, staff records, deadlines and supporting documents across devices.</p><div class="auth-benefits"><span>Private to your account</span><span>Synced across devices</span><span>Built around your eatery</span></div></aside>
-    <section class="auth-card" id="authSignedOut">
-      <div class="auth-tabs" role="tablist"><button class="auth-tab active" id="showSignIn" type="button">Sign in</button><button class="auth-tab" id="showSignUp" type="button">Create account</button></div>
-      <form id="authForm">
-        <label id="nameField" hidden>Full name<input id="authName" autocomplete="name" maxlength="80"></label>
-        <label>Email address<input id="authEmail" type="email" autocomplete="email" required placeholder="you@business.com"></label>
-        <label>Password<input id="authPassword" type="password" autocomplete="current-password" minlength="6" required placeholder="At least 6 characters"></label>
-        <label id="confirmField" hidden>Confirm password<input id="authPasswordConfirm" type="password" autocomplete="new-password" minlength="6"></label>
-        <button class="button auth-submit" id="authSubmit" type="submit">Sign in <span aria-hidden="true">→</span></button>
-      </form>
-      <p class="auth-message" id="authMessage" role="status"></p>
-    </section>
-    <section class="auth-card" id="authSignedIn" hidden>
-      <p class="eyebrow">Signed in</p><h2 id="authUser"></h2><p class="muted" id="authSaveStatus">Ready to sync</p>
-      <div class="button-row"><a class="button" href="dashboard.html">Open dashboard</a><button class="button button-secondary" id="authSignOut" type="button">Sign out</button></div>
-    </section>
+  <header class="site-header">
+    <div class="container nav-shell">
+      <a class="brand" href="index.html" aria-label="Tayari Kenya home">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2L14.6 9.4L22 12L14.6 14.6L12 22L9.4 14.6L2 12L9.4 9.4L12 2Z" fill="currentColor"/></svg></span>
+        <span>Tayari Kenya</span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation"><span>Menu</span><i aria-hidden="true"></i></button>
+      <nav class="main-nav" id="primary-navigation" aria-label="Main navigation">
+        <a class="nav-link" href="index.html">Home</a>
+        <a class="nav-link" href="services.html">Services</a>
+        <a class="nav-link" href="subscribe.html">Plans &amp; checklist</a>
+        <a class="nav-link" href="contact.html">Contact</a>
+        <a class="nav-link workspace-nav-link" href="dashboard.html" hidden>Workspace</a>
+      </nav>
+      <a class="account-link" href="account.html" data-signed-out-label="Login / Register">Login / Register</a>
+    </div>
+  </header>
+
+  <main class="auth-page">
+    <div class="container auth-grid">
+      <aside class="auth-story">
+        <p class="eyebrow">Vendor workspace</p>
+        <h1>Your readiness, organised.</h1>
+        <p>Sign in or create an account to unlock your private workspace: business profile, compliance checklist, document vault and staff certificates.</p>
+        <div class="auth-benefits">
+          <span>Private to your vendor account</span>
+          <span>Encrypted document storage &amp; cloud sync</span>
+          <span>Built around your Nairobi eatery</span>
+        </div>
+      </aside>
+
+      <section class="auth-card" id="authSignedOut">
+        <div class="auth-tabs" id="authTabs" role="tablist">
+          <button class="auth-tab active" id="showSignIn" type="button" role="tab" aria-selected="true">Sign in</button>
+          <button class="auth-tab" id="showSignUp" type="button" role="tab" aria-selected="false">Create account</button>
+        </div>
+        <form id="authForm">
+          <label id="nameField" hidden>Full name
+            <input id="authName" autocomplete="name" maxlength="80" placeholder="e.g. Jane Wanjiku">
+          </label>
+          <label id="emailField">Email address
+            <input id="authEmail" type="email" autocomplete="email" required placeholder="you@business.com">
+          </label>
+          <label>Password
+            <span class="password-field">
+              <input id="authPassword" type="password" autocomplete="current-password" required placeholder="Enter your password">
+              <button class="password-toggle" type="button" data-toggle-password="authPassword" aria-pressed="false" aria-label="Show password">Show</button>
+            </span>
+          </label>
+          <label id="confirmField" hidden>Confirm password
+            <span class="password-field">
+              <input id="authPasswordConfirm" type="password" autocomplete="new-password" placeholder="Repeat password">
+              <button class="password-toggle" type="button" data-toggle-password="authPasswordConfirm" aria-pressed="false" aria-label="Show password">Show</button>
+            </span>
+          </label>
+          <button class="button auth-submit" id="authSubmit" type="submit"><span id="authSubmitLabel">Sign in</span> <span aria-hidden="true">→</span></button>
+        </form>
+        <div class="auth-links-row">
+          <button class="text-link" id="authForgotPassword" type="button">Forgot your password?</button>
+          <button class="text-link" id="backToSignIn" type="button" hidden>← Back to Sign in</button>
+        </div>
+        <p class="auth-message" id="authMessage" role="status"></p>
+      </section>
+
+      <section class="auth-card" id="authSignedIn" hidden>
+        <div class="auth-signed-in-head">
+          <p class="eyebrow">Signed in</p>
+          <span class="payment-badge" id="authSubStatus">Checking access…</span>
+        </div>
+        <h2 id="authUser"></h2>
+        <p class="muted" id="authSaveStatus">Ready to sync</p>
+        <aside class="notice-card" id="legacyImportNotice" hidden>
+          <p>This browser has older saved data that is not linked to an account. Import it only if it belongs to you.</p>
+          <button class="button button-secondary button-small" id="importLegacyData" type="button">Import older browser data</button>
+        </aside>
+        <div class="button-row">
+          <a class="button" id="authPrimaryCta" href="dashboard.html">Open workspace →</a>
+          <a class="button button-secondary" href="subscribe.html#activate">Plans &amp; payment</a>
+          <button class="button button-secondary" id="authSignOut" type="button">Sign out</button>
+        </div>
+      </section>
+    </div>
   </main>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="app.js"></script>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <a class="brand" href="index.html">
+          <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2L14.6 9.4L22 12L14.6 14.6L12 22L9.4 14.6L2 12L9.4 9.4L12 2Z" fill="currentColor"/></svg></span>
+          <span>Tayari Kenya</span>
+        </a>
+        <p>Practical inspection readiness for Nairobi food businesses.</p>
+      </div>
+      <div>
+        <strong>Explore</strong>
+        <a href="index.html">Home</a>
+        <a href="services.html">Services</a>
+        <a href="subscribe.html">Plans &amp; checklist</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <div>
+        <strong>Portal</strong>
+        <a href="subscribe.html#activate">Submit M-Pesa payment</a>
+        <a href="admin.html">Admin portal →</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-client.js"></script>
+  <script src="app.js"></script>
+  <script src="ui.js" defer></script>
 </body>
 </html>

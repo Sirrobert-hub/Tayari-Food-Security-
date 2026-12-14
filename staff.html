@@ -1,13 +1,92 @@
 <!doctype html>
 <html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Staff records — Tayari</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css"></head>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Staff records — Tayari Kenya</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
 <body data-page="staff">
-  <header class="site-header"><div class="container nav-shell"><a class="brand" href="index.html"><span class="brand-mark">T</span><span>Tayari</span></a><nav class="main-nav"><a class="nav-link" href="index.html">Home</a><a class="nav-link" href="dashboard.html">Dashboard</a><a class="nav-link" href="checklist.html">Checklist</a><a class="nav-link active" href="staff.html">Staff</a><a class="nav-link" href="subscribe.html">Plans</a></nav><a class="button button-small account-link" href="account.html">Account</a></div></header>
-  <main class="container app-page">
-    <div class="page-heading"><div><p class="eyebrow">Team register</p><h1>Food-handler records.</h1></div><p>Track names, roles and certificate expiry dates in one place.</p></div>
-    <form id="staffForm" class="content-card form-grid staff-form"><label>Name<input id="staffName" required></label><label>Role<input id="staffRole" required></label><label>Certificate expiry<input id="staffExpiry" type="date"></label><button class="button" type="submit">Add staff member</button></form>
+  <header class="site-header">
+    <div class="container nav-shell">
+      <a class="brand" href="index.html" aria-label="Tayari Kenya home">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2L14.6 9.4L22 12L14.6 14.6L12 22L9.4 14.6L2 12L9.4 9.4L12 2Z" fill="currentColor"/></svg></span>
+        <span>Tayari Kenya</span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation"><span>Menu</span><i aria-hidden="true"></i></button>
+      <nav class="main-nav" id="primary-navigation" aria-label="Main navigation">
+        <a class="nav-link" href="index.html">Home</a>
+        <a class="nav-link" href="services.html">Services</a>
+        <a class="nav-link" href="subscribe.html">Plans &amp; checklist</a>
+        <a class="nav-link" href="contact.html">Contact</a>
+        <a class="nav-link active workspace-nav-link" href="dashboard.html">Workspace</a>
+      </nav>
+      <a class="account-link" href="account.html" data-signed-out-label="Login / Register">My account</a>
+    </div>
+  </header>
+
+  <main class="container app-page" id="vendorWorkspace" hidden>
+    <nav class="workspace-subnav" aria-label="Workspace sections">
+      <a href="dashboard.html">Dashboard</a>
+      <a href="checklist.html">My checklist</a>
+      <a class="active" aria-current="page" href="staff.html">Staff records</a>
+      <a href="setup.html">Business profile</a>
+    </nav>
+    <div class="page-heading">
+      <div><p class="eyebrow">Team register</p><h1>Food-handler records.</h1></div>
+      <p>Track names, roles and 6-month medical certificate (Form D) expiry dates in one place.</p>
+    </div>
+    <form id="staffForm" class="content-card form-grid staff-form">
+      <label>Name<input id="staffName" required placeholder="e.g. Samuel Otieno"></label>
+      <label>Role<input id="staffRole" required placeholder="e.g. Head Chef"></label>
+      <label>Certificate expiry<input id="staffExpiry" type="date"></label>
+      <button class="button" type="submit">Add staff member</button>
+    </form>
+    <p class="staff-summary" id="staffSummary"></p>
     <div id="staffList" class="priority-list"></div>
+    <p class="sync-message" id="syncMessage" role="status"></p>
   </main>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="app.js"></script>
+
+  <section class="container access-guard" id="workspaceAccess" role="status" aria-live="polite">
+    <p class="eyebrow">Vendor workspace</p>
+    <h1>Checking subscription access…</h1>
+    <p class="access-guard-message">Please wait while Tayari Kenya checks your account.</p>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <a class="brand" href="index.html">
+          <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2L14.6 9.4L22 12L14.6 14.6L12 22L9.4 14.6L2 12L9.4 9.4L12 2Z" fill="currentColor"/></svg></span>
+          <span>Tayari Kenya</span>
+        </a>
+        <p>Practical inspection readiness for Nairobi food businesses.</p>
+      </div>
+      <div>
+        <strong>Explore</strong>
+        <a href="index.html">Home</a>
+        <a href="services.html">Services</a>
+        <a href="subscribe.html">Plans &amp; checklist</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <div>
+        <strong>Your workspace</strong>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="checklist.html">My checklist</a>
+        <a href="staff.html">Staff records</a>
+        <a href="setup.html">Business profile</a>
+        <a href="account.html">Account</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-client.js"></script>
+  <script src="app.js"></script>
+  <script src="access-gate.js"></script>
+  <script src="ui.js" defer></script>
 </body>
 </html>

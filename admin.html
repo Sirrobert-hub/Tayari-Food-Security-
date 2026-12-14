@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Tayari Kenya administrator portal for verifying vendor payments and reviewing support.">
+  <title>Admin portal — Tayari Kenya</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="admin">
+  <header class="site-header">
+    <div class="container nav-shell">
+      <a class="brand" href="index.html" aria-label="Tayari Kenya home">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2L14.6 9.4L22 12L14.6 14.6L12 22L9.4 14.6L2 12L9.4 9.4L12 2Z" fill="currentColor"/></svg></span>
+        <span>Tayari Kenya</span>
+      </a>
+      <a class="nav-link" href="index.html">Return to site</a>
+    </div>
+  </header>
+
+  <main class="container app-page admin-page">
+    <div class="page-heading">
+      <div><p class="eyebrow eyebrow-amber">Restricted access</p><h1>Tayari Kenya admin portal.</h1></div>
+      <p>Sign in with the designated administrator account to review M-Pesa references, registered eateries and vendor support requests.</p>
+    </div>
+
+    <p class="admin-status" id="adminStatus" role="status" aria-live="polite" hidden></p>
+
+    <section class="content-card admin-login" id="adminLoginView">
+      <h2>Administrator sign in</h2>
+      <form id="adminLoginForm">
+        <label>Email address<input name="email" type="email" autocomplete="username" required placeholder="admin@tayarikenya.co.ke"></label>
+        <label>Password
+          <span class="password-field">
+            <input id="adminPassword" name="password" type="password" autocomplete="current-password" required placeholder="Enter password">
+            <button class="password-toggle" type="button" data-toggle-password="adminPassword" aria-pressed="false" aria-label="Show password">Show</button>
+          </span>
+        </label>
+        <div class="button-row" style="margin-top: 4px;">
+          <button class="button" type="submit">Sign in securely</button>
+          <button class="button button-secondary" id="adminSwitchAccount" type="button" hidden>Sign out current account</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="admin-panel" id="adminPanel" hidden>
+      <div class="admin-toolbar">
+        <div><p class="eyebrow">Operations &amp; billing</p><h2>Administration overview</h2><p id="adminIdentity" class="muted"></p></div>
+        <div class="admin-toolbar-actions">
+          <button class="button button-secondary button-small" id="refreshPayments" type="button">Refresh</button>
+          <button class="button button-secondary button-small" id="adminSignOut" type="button">Sign out</button>
+        </div>
+      </div>
+
+      <section class="kpi-strip admin-kpi-strip" aria-label="Admin summary metrics">
+        <article class="kpi-card"><small>Pending M-Pesa</small><strong id="adminKpiPending">0</strong><span>Awaiting verification</span></article>
+        <article class="kpi-card"><small>Verified requests</small><strong id="adminKpiVerified">0</strong><span>Approved subscriptions</span></article>
+        <article class="kpi-card"><small>Support tickets</small><strong id="adminKpiHelp">0</strong><span>Vendor help requests</span></article>
+        <article class="kpi-card"><small>Registered eateries</small><strong id="adminKpiEateries">0</strong><span>Configured venues</span></article>
+      </section>
+
+      <div class="filter-bar admin-section-tabs" role="tablist">
+        <button class="filter active" type="button" data-admin-tab="payments" role="tab" aria-selected="true">Payment verification</button>
+        <button class="filter" type="button" data-admin-tab="help" role="tab" aria-selected="false">Support requests</button>
+        <button class="filter" type="button" data-admin-tab="eateries" role="tab" aria-selected="false">Registered eateries</button>
+      </div>
+
+      <div id="adminPaymentsTab">
+        <div class="admin-filter">
+          <label for="paymentFilter">Show</label>
+          <select id="paymentFilter">
+            <option value="pending">Awaiting review</option>
+            <option value="all">All requests</option>
+            <option value="verified">Verified</option>
+            <option value="rejected">Rejected</option>
+          </select>
+          <span id="pendingCount" class="admin-count"></span>
+        </div>
+        <div id="adminRequestList" class="admin-request-list"></div>
+      </div>
+
+      <div id="adminHelpTab" hidden>
+        <div id="adminHelpList" class="admin-request-list"></div>
+      </div>
+
+      <div id="adminEateriesTab" hidden>
+        <div id="adminEateriesList" class="admin-request-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <a class="brand" href="index.html">
+          <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2L14.6 9.4L22 12L14.6 14.6L12 22L9.4 14.6L2 12L9.4 9.4L12 2Z" fill="currentColor"/></svg></span>
+          <span>Tayari Kenya</span>
+        </a>
+        <p>Restricted administration portal for manual payment verification.</p>
+      </div>
+      <div>
+        <strong>Site</strong>
+        <a href="index.html">Home</a>
+        <a href="subscribe.html">Plans &amp; checklist</a>
+      </div>
+      <div>
+        <strong>Accounts</strong>
+        <a href="account.html">Vendor sign in</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-client.js"></script>
+  <script src="admin.js"></script>
+  <script src="ui.js" defer></script>
+</body>
+</html>

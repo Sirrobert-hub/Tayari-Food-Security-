@@ -3,69 +3,118 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Tayari helps Nairobi food businesses stay ready for inspections.">
-  <title>Tayari — Inspection readiness for food businesses</title>
+  <meta name="description" content="Tayari Kenya helps Nairobi food businesses stay ready for inspections.">
+  <title>Tayari Kenya — Inspection readiness for food businesses</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body data-page="home">
   <header class="site-header">
     <div class="container nav-shell">
-      <a class="brand" href="index.html" aria-label="Tayari home"><span class="brand-mark">T</span><span>Tayari</span></a>
-      <nav class="main-nav" aria-label="Main navigation">
-        <a class="nav-link active" href="index.html">Home</a>
-        <a class="nav-link" href="dashboard.html">Dashboard</a>
-        <a class="nav-link" href="checklist.html">Checklist</a>
-        <a class="nav-link" href="staff.html">Staff</a>
-        <a class="nav-link" href="subscribe.html">Plans</a>
+      <a class="brand" href="index.html" aria-label="Tayari Kenya home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M12 2L14.6 9.4L22 12L14.6 14.6L12 22L9.4 14.6L2 12L9.4 9.4L12 2Z" fill="currentColor"/></svg>
+        </span>
+        <span>Tayari Kenya</span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation"><span>Menu</span><i aria-hidden="true"></i></button>
+      <nav class="main-nav" id="primary-navigation" aria-label="Main navigation">
+        <a class="nav-link active" href="index.html" aria-current="page">Home</a>
+        <a class="nav-link" href="services.html">Services</a>
+        <a class="nav-link" href="subscribe.html">Plans &amp; checklist</a>
+        <a class="nav-link" href="contact.html">Contact</a>
+        <a class="nav-link workspace-nav-link" href="dashboard.html" hidden>Workspace</a>
       </nav>
-      <a class="button button-small account-link" href="account.html">Sign in</a>
+      <a class="account-link" href="account.html" data-signed-out-label="Login / Register">Login / Register</a>
     </div>
   </header>
 
   <main>
     <section class="hero">
+      <div class="hero-media" aria-hidden="true">
+        <video class="hero-video" autoplay muted loop playsinline preload="auto" poster="media/nairobi-kitchen-showcase.jpg">
+          <source src="media/kitchen-activity.mp4" type="video/mp4">
+        </video>
+        <span class="hero-orbit"></span>
+        <span class="hero-orbit hero-orbit-two"></span>
+        <span class="hero-glow"></span>
+        <span class="hero-texture"></span>
+      </div>
+
       <div class="container hero-grid">
         <div class="hero-copy">
-          <p class="eyebrow">Built for Nairobi food businesses</p>
-          <h1>Know what to fix. <span>Before the inspector arrives.</span></h1>
-          <p class="hero-lede">Tayari gives vendors one clear place to track permits, food-handler certificates, safety checks and supporting documents.</p>
-          <div class="button-row">
-            <a class="button" href="setup.html">Set up your eatery <span aria-hidden="true">→</span></a>
-            <a class="button button-secondary" href="account.html">Create free account</a>
+          <p class="eyebrow"><span class="live-dot"></span> For Nairobi food businesses</p>
+          <h1>
+            <span class="hero-title-desktop"><span class="hero-title-light">The new standard</span><br>of inspection<span class="hero-title-accent">readiness.</span></span>
+            <span class="hero-title-mobile"><span class="hero-title-light">Inspection</span><span class="hero-title-accent">readiness.</span></span>
+          </h1>
+          <p class="hero-lede">Tayari Kenya helps food-business owners organise county permits, staff certificates and safety renewals in a private workspace unlocked after sign-in.</p>
+          <div class="hero-rotation">
+            <span class="visually-hidden">One clear workspace for permits and renewals, staff certificates, and practical next steps.</span>
+            <span class="rotation-label" aria-hidden="true">Built for</span>
+            <span class="rotation-window" aria-hidden="true"><span class="rotation-track"><span>permits &amp; renewals</span><span>staff certificates</span><span>compliance documents</span></span></span>
           </div>
-          <div class="trust-row" aria-label="Key benefits">
-            <span><b>01</b> Tailored checklist</span>
-            <span><b>02</b> Deadline alerts</span>
-            <span><b>03</b> Inspector-ready records</span>
+          <div class="hero-metrics-strip">
+            <div class="metric-float">
+              <div><strong>Nairobi UBP &amp; Safety</strong><small>Tailored to venue &amp; seats</small></div>
+              <span class="metric-float-badge">Live</span>
+            </div>
+            <div class="metric-float">
+              <div><strong>KSh 750 / month</strong><small>Single eatery pilot</small></div>
+              <span class="metric-float-badge">M-Pesa</span>
+            </div>
           </div>
         </div>
-        <aside class="readiness-card" aria-label="Readiness preview">
-          <div class="readiness-top">
-            <p class="eyebrow eyebrow-light">Readiness overview</p>
-            <span class="status-pill">Live</span>
+
+        <div class="hero-right">
+          <aside class="readiness-card" aria-label="Illustrative readiness dashboard">
+            <div class="readiness-top">
+              <div>
+                <p class="card-kicker">Tayari / Member Preview</p>
+                <p class="card-venue">Sample eatery <span class="sample-tag">Illustration</span></p>
+              </div>
+              <span class="card-chip">↑ 72% Ready</span>
+            </div>
+            <div class="readiness-score">
+              <span class="score-ring"><b>72%</b></span>
+              <div>
+                <small>READINESS SCORE</small>
+                <strong>Nearly there</strong>
+                <span class="score-note">3 key items tracked</span>
+              </div>
+            </div>
+            <div class="requirement-progress">
+              <div><span class="requirement-icon">01</span><span class="requirement-name">Trade licence<small>County permit</small></span><strong class="good">On file</strong></div>
+              <div><span class="requirement-icon">02</span><span class="requirement-name">Food handlers<small>Certificate expiry</small></span><strong class="watch">Review</strong></div>
+              <div><span class="requirement-icon">03</span><span class="requirement-name">Fire safety<small>Next step needed</small></span><strong class="action">Action</strong></div>
+            </div>
+            <div class="card-footer">
+              <span>SIGN IN TO UNLOCK</span>
+              <a href="subscribe.html#checklist">Explore the checklist ↗</a>
+            </div>
+          </aside>
+
+          <div class="hero-right-cta">
+            <p>Create your vendor account to unlock the private checklist, document vault and staff register.</p>
+            <div class="button-row">
+              <a class="button" href="account.html">Get Started <span aria-hidden="true">→</span></a>
+              <a class="button button-quiet" href="services.html">See Our Services</a>
+            </div>
           </div>
-          <div class="readiness-score">
-            <span class="score-ring"><b id="previewScore">72%</b></span>
-            <div><small>Overall readiness</small><strong>Almost ready</strong></div>
-          </div>
-          <div class="requirement-progress">
-            <div><span>Trade licence</span><strong class="good">Ready</strong></div>
-            <div><span>Food handlers</span><strong class="watch">Due in 18 days</strong></div>
-            <div><span>Fire compliance</span><strong class="action">Needs action</strong></div>
-          </div>
-        </aside>
+        </div>
       </div>
+
+      <a class="hero-scroll" href="#overview"><span>Scroll to explore</span><i aria-hidden="true">↓</i></a>
     </section>
 
-    <section class="proof-bar" aria-label="Service summary">
+    <section class="proof-bar" id="overview" aria-label="Service summary">
       <div class="container proof-grid">
-        <div><strong>14+</strong><span>Core requirements</span></div>
-        <div><strong>1</strong><span>Clear readiness score</span></div>
-        <div><strong>All devices</strong><span>Your records stay synced</span></div>
-        <div><strong>Nairobi</strong><span>County and DOSHS focus</span></div>
+        <div><strong>Local focus</strong><span>Nairobi food-business requirements</span></div>
+        <div><strong>Private vault</strong><span>Store permits and certificates securely</span></div>
+        <div><strong>One workspace</strong><span>Unlocked after sign-in and verification</span></div>
+        <div><strong>Practical steps</strong><span>Official links and expiry tracking</span></div>
       </div>
     </section>
 
@@ -73,26 +122,236 @@
       <div class="container">
         <div class="section-heading">
           <div><p class="eyebrow">A simpler compliance workflow</p><h2>Move from unsure to inspection-ready.</h2></div>
-          <p>Set up once, keep the right evidence close and know exactly what needs attention next.</p>
+          <p>Keep key records together inside your private vendor account and spot expiring permits early.</p>
         </div>
         <div class="feature-grid">
-          <article class="feature-card"><span class="feature-number">01</span><div class="feature-icon">A</div><h3>Know what applies</h3><p>Your checklist adapts to your eatery size, services and location.</p><a href="setup.html">Build your profile →</a></article>
-          <article class="feature-card"><span class="feature-number">02</span><div class="feature-icon">D</div><h3>See deadlines early</h3><p>Expired, urgent and upcoming requirements are separated at a glance.</p><a href="dashboard.html">View the dashboard →</a></article>
-          <article class="feature-card"><span class="feature-number">03</span><div class="feature-icon">R</div><h3>Keep evidence ready</h3><p>Attach documents, track staff certificates and assign follow-up actions.</p><a href="checklist.html">Open the checklist →</a></article>
+          <article class="feature-card">
+            <div class="feature-top">
+              <span class="feature-number">01</span>
+              <div class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+              </div>
+            </div>
+            <h3>Know what applies</h3>
+            <p>Tailored to reflect your eatery type, seating band, services and Nairobi sub-county.</p>
+            <a class="text-link" href="services.html">See how tailoring works →</a>
+          </article>
+          <article class="feature-card">
+            <div class="feature-top">
+              <span class="feature-number">02</span>
+              <div class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+              </div>
+            </div>
+            <h3>See deadlines early</h3>
+            <p>Expired, urgent and upcoming requirements are separated at a glance once you sign in.</p>
+            <a class="text-link" href="account.html">Sign in to access →</a>
+          </article>
+          <article class="feature-card">
+            <div class="feature-top">
+              <span class="feature-number">03</span>
+              <div class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+              </div>
+            </div>
+            <h3>Store proof &amp; certificates</h3>
+            <p>Upload PDFs and certificate scans alongside expiry dates so every audit record is easy to retrieve.</p>
+            <a class="text-link" href="subscribe.html#checklist">Explore requirements →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-soft doc-vault-section">
+      <div class="container doc-vault-grid">
+        <div class="doc-vault-visual" aria-hidden="true">
+          <img class="doc-vault-art" src="media/compliance-documents-3d.jpg" alt="" loading="lazy">
+          <div class="floating-doc-stack">
+            <div class="floating-doc doc-one">
+              <span class="doc-badge good">Verified</span>
+              <strong>Unified Business Permit</strong>
+              <small>Nairobi City County · PDF attached</small>
+            </div>
+            <div class="floating-doc doc-two">
+              <span class="doc-badge watch">Due in 14d</span>
+              <strong>Form D · Food Handlers</strong>
+              <small>6-month medical renewal</small>
+            </div>
+            <div class="floating-doc doc-three">
+              <span class="doc-badge violet">Audit Ready</span>
+              <strong>Fire &amp; DOSHS Folder</strong>
+              <small>Extinguisher &amp; OSH records</small>
+            </div>
+            <span class="doc-scan-beam"></span>
+          </div>
+        </div>
+
+        <div class="doc-vault-copy">
+          <p class="eyebrow">Encrypted document vault</p>
+          <h2>Every permit, certificate and audit scan in one private folder.</h2>
+          <p class="muted-light">Stop hunting through WhatsApp chats and paper drawers during an inspection. Inside your private workspace, each checklist item stores issued dates, expiry alerts, action owners, and supporting PDF or photo proof.</p>
+          <ul class="doc-feature-list">
+            <li>Private per-business cloud storage for permits &amp; medical certificates</li>
+            <li>Action planner with assigned owners, target dates and KSh estimates</li>
+            <li>Direct links to Nairobi County UBP, DOSHS and ODPC official portals</li>
+          </ul>
+          <div class="button-row">
+            <a class="button" href="account.html">Create vendor account <span aria-hidden="true">→</span></a>
+            <a class="button button-secondary" href="subscribe.html#plans">View pilot pricing</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="checklist">
+      <div class="container">
+        <div class="section-heading">
+          <div><p class="eyebrow eyebrow-amber">Checklist structure</p><h2>Keep the important details in view.</h2></div>
+          <p>Start with the permits, people and safety records that matter to your eatery. Your private checklist adapts to the services you offer.</p>
+        </div>
+        <div class="pillar-board">
+          <article class="pillar-card">
+            <div class="pillar-head"><span class="pillar-index">01 / BUSINESS</span><span class="pillar-mark" aria-hidden="true">↗</span></div>
+            <h3>Permits &amp; premises</h3>
+            <ul>
+              <li>Trade licence or Unified Business Permit</li>
+              <li>Food hygiene and premises approval</li>
+              <li>Current fees and renewal dates</li>
+            </ul>
+          </article>
+          <article class="pillar-card pillar-amber">
+            <div class="pillar-head"><span class="pillar-index">02 / PEOPLE</span><span class="pillar-mark" aria-hidden="true">✦</span></div>
+            <h3>People &amp; safety</h3>
+            <ul>
+              <li>Food-handler certificate dates</li>
+              <li>Fire and workplace safety records</li>
+              <li>Audits and follow-up checks</li>
+            </ul>
+          </article>
+          <article class="pillar-card pillar-emerald">
+            <div class="pillar-head"><span class="pillar-index">03 / RECORDS</span><span class="pillar-mark" aria-hidden="true">✓</span></div>
+            <h3>Everyday records</h3>
+            <ul>
+              <li>Pest control and extinguisher service</li>
+              <li>KRA PIN and eTIMS setup</li>
+              <li>Extra licences where they apply</li>
+            </ul>
+          </article>
+        </div>
+        <div class="checklist-note">
+          <span>Requirements vary by business. Confirm rules and fees with the issuing office.</span>
+          <a class="text-link" href="subscribe.html#checklist">View the full checklist guide <span aria-hidden="true">→</span></a>
         </div>
       </div>
     </section>
 
     <section class="section section-soft">
+      <div class="container">
+        <div class="section-heading">
+          <div><p class="eyebrow eyebrow-amber">Inside Nairobi hospitality</p><h2>Designed around how real kitchens operate.</h2></div>
+          <p>Built for busy restaurants, cafés, butcheries and caterers preparing for routine public health and safety checks.</p>
+        </div>
+        <div class="media-showcase-grid media-showcase-three">
+          <article class="media-showcase">
+            <div class="media-frame">
+              <img src="media/nairobi-kitchen-showcase.jpg" alt="Chefs plating dishes on a clean stainless steel pass in a modern Nairobi restaurant kitchen" loading="lazy">
+            </div>
+            <div class="media-caption">
+              <strong>Commercial kitchen standards</strong>
+              <span>Keep food-contact sanitation, pest control and premises approvals documented.</span>
+            </div>
+          </article>
+          <article class="media-showcase">
+            <div class="media-frame">
+              <video autoplay muted loop playsinline preload="metadata" poster="media/food-handlers-hygiene.avif">
+                <source src="media/hotel-activity.mp4" type="video/mp4">
+              </video>
+            </div>
+            <div class="media-caption">
+              <strong>Dining &amp; front-of-house readiness</strong>
+              <span>Manage liquor, music and TRA requirements alongside core county permits.</span>
+            </div>
+          </article>
+          <article class="media-showcase">
+            <div class="media-frame">
+              <img src="media/food-handlers-hygiene.avif" alt="Food handlers wearing protective gear while prepping fresh produce on sanitized surfaces" loading="lazy">
+            </div>
+            <div class="media-caption">
+              <strong>6-month medical renewals</strong>
+              <span>Track every chef, server and kitchen hand’s Form D certificate expiry date.</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="workflow">
+      <div class="container">
+        <div class="section-heading">
+          <div><p class="eyebrow">A calmer way to get organised</p><h2>From account signup to an inspection-ready workspace.</h2></div>
+          <p>Your business profile, uploaded permits and staff records stay protected behind your login and subscription.</p>
+        </div>
+        <div class="steps-grid">
+          <article class="step-card"><span>STEP 01</span><h3>Create your vendor account</h3><p>Sign up with your email and submit your KSh 750 pilot M-Pesa reference for manual activation.</p></article>
+          <article class="step-card"><span>STEP 02</span><h3>Configure your eatery</h3><p>Inside your private workspace, set business type, sub-county, seats, staff and special licences.</p></article>
+          <article class="step-card"><span>STEP 03</span><h3>Track dates &amp; upload proof</h3><p>Record issued and expiry dates, attach certificate scans, assign tasks and request support anytime.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container help-panel">
+        <div><p class="eyebrow eyebrow-amber">Need a hand?</p><h2>Get a clear answer on what to do next.</h2><p>Talk to us about your business, a checklist item or how Tayari Kenya can help your kitchen stay organised.</p></div>
+        <a class="button button-light" href="contact.html">Contact Tayari Kenya <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+
+    <section class="section section-soft">
       <div class="container plan-cta">
-        <div><p class="eyebrow">Straightforward pricing</p><h2>Start for as little as KSh 750/month.</h2><p>One simple workspace for a single eatery, with branch plans available as you grow.</p></div>
-        <a class="button" href="subscribe.html">Compare plans <span aria-hidden="true">→</span></a>
+        <div><p class="eyebrow">Simple plans</p><h2>One place for your plans and checklist guide.</h2><p>See what Tayari Kenya helps you track, review the KSh 750/month single-eatery pilot and explore official requirement sources.</p></div>
+        <a class="button" href="subscribe.html">Plans &amp; checklist <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+
+    <section class="section faq-section">
+      <div class="container faq-layout">
+        <div><p class="eyebrow">Good to know</p><h2>Clear answers before you start.</h2><p class="muted">Tayari Kenya supports your preparation. It does not replace the authority that issues a permit or conducts an inspection.</p></div>
+        <div class="faq-list">
+          <details><summary>Does Tayari Kenya issue permits or guarantee approval?</summary><p>No. Tayari Kenya helps you organise requirements, dates and supporting documents. Decisions and approvals remain with the relevant county office or regulator.</p></details>
+          <details><summary>Are the fees in the checklist final?</summary><p>No. Fees shown are planning estimates from desk research. Confirm the current charge, what is bundled into the UBP and the applicable rules with the issuing office.</p></details>
+          <details><summary>How do I access the vendor workspace?</summary><p>Create an account on the Login / Register page, pay KSh 750 via M-Pesa using instructions from Tayari Kenya, and submit your transaction reference. Once verified, your private workspace unlocks automatically.</p></details>
+          <details><summary>Can I upload PDFs and certificate photos?</summary><p>Yes. Every checklist requirement inside the authenticated workspace supports private file uploads (PDF, JPG, PNG, WebP up to 10MB) stored securely for your eatery.</p></details>
+        </div>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-grid"><div><a class="brand" href="index.html"><span class="brand-mark">T</span><span>Tayari</span></a><p>Practical inspection readiness for Nairobi food businesses.</p></div><div><strong>Product</strong><a href="dashboard.html">Dashboard</a><a href="checklist.html">Checklist</a><a href="staff.html">Staff</a></div><div><strong>Account</strong><a href="account.html">Sign in</a><a href="subscribe.html">Plans</a></div></div>
+    <div class="container footer-grid">
+      <div>
+        <a class="brand" href="index.html">
+          <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2L14.6 9.4L22 12L14.6 14.6L12 22L9.4 14.6L2 12L9.4 9.4L12 2Z" fill="currentColor"/></svg></span>
+          <span>Tayari Kenya</span>
+        </a>
+        <p>Practical inspection readiness for Nairobi food businesses. Requirements and fees should be confirmed with the issuing office.</p>
+      </div>
+      <div>
+        <strong>Explore</strong>
+        <a href="index.html">Home</a>
+        <a href="services.html">Services</a>
+        <a href="subscribe.html">Plans &amp; checklist</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <div>
+        <strong>Vendor access</strong>
+        <a href="account.html">Sign in / Create account</a>
+        <a href="subscribe.html#activate">Submit M-Pesa payment</a>
+        <a href="contact.html">WhatsApp support</a>
+      </div>
+    </div>
   </footer>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-client.js"></script>
+  <script src="ui.js" defer></script>
 </body>
 </html>
