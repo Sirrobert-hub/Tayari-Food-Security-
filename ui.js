@@ -95,7 +95,7 @@ document.querySelectorAll("video[autoplay]").forEach(video => {
 // Restrained motion graphics: scroll reveals + subtle glass spotlight
 if ("IntersectionObserver" in window && !reducedMotion) {
   const revealItems = document.querySelectorAll(
-    "main > section:not(.hero), .feature-card, .pillar-card, .step-card, .service-card, .guide-card, .price-card, .media-showcase, .contact-card, .contact-form, .auth-card, .billing-panel, .billing-aside, .doc-vault-showcase"
+    ".photo-card, .pillar-card, .service-card, .guide-card, .price-card, .media-showcase"
   );
   const observer = new IntersectionObserver((entries, currentObserver) => {
     entries.forEach(entry => {

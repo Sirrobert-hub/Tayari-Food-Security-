@@ -408,7 +408,7 @@ function renderDashboard() {
   const score = items.length ? Math.round(good / items.length * 100) : 0;
   $('dashboardScore').textContent = score + '%';
   const ring = document.querySelector('.score-ring.large');
-  if (ring) ring.style.background = `conic-gradient(var(--accent) 0 ${score}%, rgba(255,255,255,.1) ${score}% 100%)`;
+  if (ring) ring.style.background = `conic-gradient(var(--brand) 0 ${score}%, var(--border) ${score}% 100%)`;
   $('readinessLabel').textContent = score >= 90 ? 'Inspection ready' : score >= 60 ? 'Nearly ready' : 'Getting started';
   $('readinessCounts').textContent = `${good} ready · ${items.filter(i => i.status === 'soon').length} due soon · ${items.filter(i => i.status === 'gap').length} missing`;
 

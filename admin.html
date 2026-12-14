@@ -7,14 +7,14 @@
   <title>Admin portal — Tayari Kenya</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body data-page="admin">
   <header class="site-header">
     <div class="container nav-shell">
       <a class="brand" href="index.html" aria-label="Tayari Kenya home">
-        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2L14.6 9.4L22 12L14.6 14.6L12 22L9.4 14.6L2 12L9.4 9.4L12 2Z" fill="currentColor"/></svg></span>
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M9 12l2 2 4-4m5 2a8 8 0 11-16 0 8 8 0 0116 0z" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
         <span>Tayari Kenya</span>
       </a>
       <a class="nav-link" href="index.html">Return to site</a>
@@ -23,8 +23,8 @@
 
   <main class="container app-page admin-page">
     <div class="page-heading">
-      <div><p class="eyebrow eyebrow-amber">Restricted access</p><h1>Tayari Kenya admin portal.</h1></div>
-      <p>Sign in with the designated administrator account to review M-Pesa references, registered eateries and vendor support requests.</p>
+      <div><p class="eyebrow eyebrow-amber">Restricted</p><h1>Admin portal.</h1></div>
+      <p>Verify M-Pesa payment codes, view registered eateries and review support requests.</p>
     </div>
 
     <p class="admin-status" id="adminStatus" role="status" aria-live="polite" hidden></p>
@@ -39,8 +39,8 @@
             <button class="password-toggle" type="button" data-toggle-password="adminPassword" aria-pressed="false" aria-label="Show password">Show</button>
           </span>
         </label>
-        <div class="button-row" style="margin-top: 4px;">
-          <button class="button" type="submit">Sign in securely</button>
+        <div class="button-row">
+          <button class="button" type="submit">Sign in</button>
           <button class="button button-secondary" id="adminSwitchAccount" type="button" hidden>Sign out current account</button>
         </div>
       </form>
@@ -48,7 +48,7 @@
 
     <section class="admin-panel" id="adminPanel" hidden>
       <div class="admin-toolbar">
-        <div><p class="eyebrow">Operations &amp; billing</p><h2>Administration overview</h2><p id="adminIdentity" class="muted"></p></div>
+        <div><p class="eyebrow">Operations</p><h2>Administration overview</h2><p id="adminIdentity" class="muted"></p></div>
         <div class="admin-toolbar-actions">
           <button class="button button-secondary button-small" id="refreshPayments" type="button">Refresh</button>
           <button class="button button-secondary button-small" id="adminSignOut" type="button">Sign out</button>
@@ -56,10 +56,10 @@
       </div>
 
       <section class="kpi-strip admin-kpi-strip" aria-label="Admin summary metrics">
-        <article class="kpi-card"><small>Pending M-Pesa</small><strong id="adminKpiPending">0</strong><span>Awaiting verification</span></article>
-        <article class="kpi-card"><small>Verified requests</small><strong id="adminKpiVerified">0</strong><span>Approved subscriptions</span></article>
-        <article class="kpi-card"><small>Support tickets</small><strong id="adminKpiHelp">0</strong><span>Vendor help requests</span></article>
-        <article class="kpi-card"><small>Registered eateries</small><strong id="adminKpiEateries">0</strong><span>Configured venues</span></article>
+        <article class="kpi-card"><small>Pending M-Pesa</small><strong id="adminKpiPending">0</strong><span>Awaiting review</span></article>
+        <article class="kpi-card"><small>Verified</small><strong id="adminKpiVerified">0</strong><span>Approved subscriptions</span></article>
+        <article class="kpi-card"><small>Help tickets</small><strong id="adminKpiHelp">0</strong><span>Vendor requests</span></article>
+        <article class="kpi-card"><small>Eateries</small><strong id="adminKpiEateries">0</strong><span>Registered venues</span></article>
       </section>
 
       <div class="filter-bar admin-section-tabs" role="tablist">
@@ -96,18 +96,18 @@
     <div class="container footer-grid">
       <div>
         <a class="brand" href="index.html">
-          <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2L14.6 9.4L22 12L14.6 14.6L12 22L9.4 14.6L2 12L9.4 9.4L12 2Z" fill="currentColor"/></svg></span>
+          <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M9 12l2 2 4-4m5 2a8 8 0 11-16 0 8 8 0 0116 0z" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           <span>Tayari Kenya</span>
         </a>
         <p>Restricted administration portal for manual payment verification.</p>
       </div>
       <div>
-        <strong>Site</strong>
+        <strong>Website</strong>
         <a href="index.html">Home</a>
         <a href="subscribe.html">Plans &amp; checklist</a>
       </div>
       <div>
-        <strong>Accounts</strong>
+        <strong>Account</strong>
         <a href="account.html">Vendor sign in</a>
       </div>
     </div>

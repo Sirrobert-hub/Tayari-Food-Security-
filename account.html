@@ -3,17 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Your Tayari Kenya account</title>
+  <title>Account — Tayari Kenya</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body data-page="account">
   <header class="site-header">
     <div class="container nav-shell">
       <a class="brand" href="index.html" aria-label="Tayari Kenya home">
-        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2L14.6 9.4L22 12L14.6 14.6L12 22L9.4 14.6L2 12L9.4 9.4L12 2Z" fill="currentColor"/></svg></span>
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M9 12l2 2 4-4m5 2a8 8 0 11-16 0 8 8 0 0116 0z" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
         <span>Tayari Kenya</span>
       </a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation"><span>Menu</span><i aria-hidden="true"></i></button>
@@ -24,20 +24,20 @@
         <a class="nav-link" href="contact.html">Contact</a>
         <a class="nav-link workspace-nav-link" href="dashboard.html" hidden>Workspace</a>
       </nav>
-      <a class="account-link" href="account.html" data-signed-out-label="Login / Register">Login / Register</a>
+      <a class="account-link" href="account.html" data-signed-out-label="Sign in">Sign in</a>
     </div>
   </header>
 
   <main class="auth-page">
     <div class="container auth-grid">
       <aside class="auth-story">
-        <p class="eyebrow">Vendor workspace</p>
-        <h1>Your readiness, organised.</h1>
-        <p>Sign in or create an account to unlock your private workspace: business profile, compliance checklist, document vault and staff certificates.</p>
+        <p class="eyebrow">Vendor account</p>
+        <h1>Sign in to open your workspace.</h1>
+        <p>Save your eatery profile, checklist dates, uploaded permit files and staff medical certificates in one private account.</p>
         <div class="auth-benefits">
-          <span>Private to your vendor account</span>
-          <span>Encrypted document storage &amp; cloud sync</span>
-          <span>Built around your Nairobi eatery</span>
+          <span>Private to your account</span>
+          <span>Upload PDFs &amp; certificate photos</span>
+          <span>Accessible on phone or computer</span>
         </div>
       </aside>
 
@@ -65,10 +65,10 @@
               <button class="password-toggle" type="button" data-toggle-password="authPasswordConfirm" aria-pressed="false" aria-label="Show password">Show</button>
             </span>
           </label>
-          <button class="button auth-submit" id="authSubmit" type="submit"><span id="authSubmitLabel">Sign in</span> <span aria-hidden="true">→</span></button>
+          <button class="button auth-submit" id="authSubmit" type="submit"><span id="authSubmitLabel">Sign in</span> →</button>
         </form>
         <div class="auth-links-row">
-          <button class="text-link" id="authForgotPassword" type="button">Forgot your password?</button>
+          <button class="text-link" id="authForgotPassword" type="button">Forgot password?</button>
           <button class="text-link" id="backToSignIn" type="button" hidden>← Back to Sign in</button>
         </div>
         <p class="auth-message" id="authMessage" role="status"></p>
@@ -80,9 +80,9 @@
           <span class="payment-badge" id="authSubStatus">Checking access…</span>
         </div>
         <h2 id="authUser"></h2>
-        <p class="muted" id="authSaveStatus">Ready to sync</p>
+        <p class="muted" id="authSaveStatus">Ready</p>
         <aside class="notice-card" id="legacyImportNotice" hidden>
-          <p>This browser has older saved data that is not linked to an account. Import it only if it belongs to you.</p>
+          <p>This browser has older saved data not yet linked to an account. Import it only if it is yours.</p>
           <button class="button button-secondary button-small" id="importLegacyData" type="button">Import older browser data</button>
         </aside>
         <div class="button-row">
@@ -98,13 +98,13 @@
     <div class="container footer-grid">
       <div>
         <a class="brand" href="index.html">
-          <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2L14.6 9.4L22 12L14.6 14.6L12 22L9.4 14.6L2 12L9.4 9.4L12 2Z" fill="currentColor"/></svg></span>
+          <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M9 12l2 2 4-4m5 2a8 8 0 11-16 0 8 8 0 0116 0z" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           <span>Tayari Kenya</span>
         </a>
         <p>Practical inspection readiness for Nairobi food businesses.</p>
       </div>
       <div>
-        <strong>Explore</strong>
+        <strong>Website</strong>
         <a href="index.html">Home</a>
         <a href="services.html">Services</a>
         <a href="subscribe.html">Plans &amp; checklist</a>
